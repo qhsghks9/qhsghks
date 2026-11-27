@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>롯데 FDE 컨설팅 방법론 (초안)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C8102E; --red-d:#9E0B23; --red-l:#FBE9EC; --ink:#1F2329; --ink2:#4A515B; --mute:#8A919B;
+  --line:#DADDE2; --bg:#EEF0F3; --card:#FFFFFF; --soft:#F5F6F8; --blue:#2F5E9E; --blue-l:#E8EFF8;
+  --green:#2E7D4F; --green-l:#E7F3EC; --amber:#B7791F; --amber-l:#FBF1DF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.toolbar .t{font-weight:700;font-size:14px;color:var(--ink)}
+.toolbar .t span{color:var(--red)}
+.toolbar button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.toolbar button:hover{border-color:var(--red);color:var(--red)}
+.deck{padding:24px 16px 64px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.frame{width:100%;max-width:1280px;position:relative}
+.slide{width:1280px;height:720px;background:var(--card);position:relative;overflow:hidden;transform-origin:top left;box-shadow:0 2px 14px rgba(20,25,35,.10);border-radius:4px;padding:40px 56px 48px}
+.slide::before{content:"";position:absolute;left:0;top:0;width:100%;height:6px;background:var(--red)}
+.slide .foot{position:absolute;left:56px;right:56px;bottom:16px;display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.chap{display:inline-block;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.02em;margin-bottom:6px}
+h2{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.msg{margin-top:8px;font-size:15px;color:var(--ink2);line-height:1.5}
+.msg b{color:var(--red)}
+.body{margin-top:20px}
+p,li{font-size:14.5px;line-height:1.6}
+ul{padding-left:18px} li{margin:2px 0}
+.small{font-size:12.5px;color:var(--ink2)}
+.note{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.5}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h4{font-size:15.5px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card p,.card li{font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.card.red{background:var(--red-l);border-color:#F1C3CB}.card.blue{background:var(--blue-l);border-color:#C9D8EE}.card.green{background:var(--green-l);border-color:#C3E0CE}.card.amber{background:var(--amber-l);border-color:#EED9B2}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;flex:none}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--ink);color:#fff}
+.tag.r{background:var(--red)}.tag.b{background:var(--blue)}.tag.g{background:var(--green)}.tag.a{background:var(--amber)}.tag.o{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:#3A3F47;color:#fff;font-weight:700;padding:8px 10px;text-align:left;font-size:13px}
+td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top;line-height:1.5;color:var(--ink)}
+td.k{font-weight:700;background:var(--soft);white-space:nowrap}
+tr.hl td{background:var(--red-l)}
+.c{text-align:center}
+.flow{display:flex;gap:0;align-items:stretch}
+.flow .st{flex:1;position:relative;background:var(--soft);border:1px solid var(--line);padding:12px 14px 12px 22px;margin-right:12px;border-radius:6px}
+.flow .st::after{content:"";position:absolute;right:-12px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-left:10px solid #B7BCC4}
+.flow .st:last-child{margin-right:0}.flow .st:last-child::after{display:none}
+.flow .st b{display:block;font-size:14.5px;margin-bottom:3px}
+.flow .st span{font-size:12.5px;color:var(--ink2);line-height:1.45;display:block}
+.flow .st.on{background:var(--red-l);border-color:#F1C3CB}
+.gate{display:inline-block;color:var(--red);font-weight:900}
+.callout{border-left:4px solid var(--red);background:var(--red-l);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14px;line-height:1.55}
+.callout.gray{border-left-color:#8A919B;background:var(--soft)}
+.big{font-size:40px;font-weight:900;color:var(--red);line-height:1}
+.cover{padding:0;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(120deg,#fff 0%,#fff 58%,var(--red-l) 58%,var(--red-l) 100%)}
+.cover .in{padding:0 96px}
+.cover h1{font-size:48px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .sub{margin-top:18px;font-size:19px;color:var(--ink2)}
+.cover .meta{margin-top:48px;font-size:14px;color:var(--mute);line-height:1.8}
+.divider{display:flex;flex-direction:column;justify-content:center;padding-left:96px;background:#23272E;color:#fff}
+.divider::before{background:var(--red)}
+.divider .no{font-size:88px;font-weight:900;color:var(--red);line-height:1}
+.divider h2{font-size:40px;margin-top:14px;color:#fff}
+.divider .msg{color:#C9CDD3;font-size:17px;margin-top:14px}
+.divider ul{margin-top:28px;list-style:none;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.divider li{font-size:13.5px;border:1px solid #4A515B;border-radius:16px;padding:4px 12px;color:#DADDE2}
+.divider .foot{color:#6B727C}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:26px}
+.toc div{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.toc b{font-size:20px;color:var(--red);width:38px;font-weight:900}
+.toc span{font-size:16px;font-weight:700}
+.toc small{font-size:12.5px;color:var(--mute);margin-left:auto}
+.gantt{display:grid;grid-template-columns:150px repeat(28,1fr);font-size:11px;row-gap:5px;align-items:center}
+.gantt .h{color:var(--mute);text-align:center}
+.gantt .lb{font-weight:700;font-size:12.5px}
+.bar{height:22px;border-radius:4px;display:flex;align-items:center;padding-left:6px;color:#fff;font-weight:700;font-size:11px;white-space:nowrap}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+/* presentation mode */
+body.present{background:#111;overflow:hidden}
+body.present .toolbar{display:none}
+body.present .deck{padding:0;height:100vh;justify-content:center}
+body.present .frame{display:none}
+body.present .frame.cur{display:block}
+body.present .slide{box-shadow:none;border-radius:0}
+.hint{position:fixed;right:14px;bottom:10px;font-size:12px;color:#888;display:none}
+body.present .hint{display:block}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff}
+  .toolbar,.hint{display:none}
+  .deck{padding:0;gap:0}
+  .frame{max-width:none;height:auto!important;break-after:page}
+  .slide{transform:none!important;box-shadow:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="t">롯데 FDE 컨설팅 방법론 <span>초안 v0.1</span></div>
+  <div>
+    <button id="btnPresent" type="button">발표 모드 ▶</button>
+    <button id="btnPrint" type="button">PDF 저장</button>
+  </div>
+</div>
+<div class="deck" id="deck">
+
+<!-- ========== COVER ========== -->
+<section class="slide cover">
+  <div class="in">
+    <div class="tag r">AX컨설팅팀 · 2027 롯데 계열사 FDE 시범사업</div>
+    <h1 class="mt20">현장 상주형 AX 실행 방법론<br><em>롯데 FDE 컨설팅 방법론</em></h1>
+    <div class="sub">FDE가 현장에 상주하며 문제를 발굴하고, 구현·테스트를 반복하여<br>Agentic AI를 현장에 적용하고 성과로 검증한다</div>
+    <div class="meta">문서 상태 : 초안 v0.1 (내부 검토용)<br>작성 : AX컨설팅팀 · 2026. 11.</div>
+  </div>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>초안 · 내부 검토용</span></div>
+</section>
+
+<!-- ========== TOC ========== -->
+<section class="slide">
+  <div class="chap">CONTENTS</div>
+  <h2>목차</h2>
+  <div class="toc">
+    <div><b>Ⅰ</b><span>FDE 컨설팅 서비스 개요</span><small>개념 · 사례 · Framework · 원칙 · 조직</small></div>
+    <div><b>Ⅵ</b><span>Phase 4 성과 검증 및 확산</span><small>성과 측정 · ROI · 이관 · 확산</small></div>
+    <div><b>Ⅱ</b><span>시범사업 운영체계 (Phase 0)</span><small>착수 · 변화관리 · 보안 · 환경</small></div>
+    <div><b>Ⅶ</b><span>FDE 서비스 거버넌스</span><small>PMO · Dashboard · 리스크</small></div>
+    <div><b>Ⅲ</b><span>Phase 1 현장 문제 발굴</span><small>Shadowing · DILO · Baseline</small></div>
+    <div><b>Ⅷ</b><span>지식 자산화</span><small>Catalog · Library · Repository</small></div>
+    <div><b>Ⅳ</b><span>Phase 2 과제 선정 및 설계</span><small>우선순위 · Agent 설계 · KPI</small></div>
+    <div><b>Ⅸ</b><span>FDE 서비스 상품화 전략</span><small>표준 모델 · 가격 · 조직 · 2028</small></div>
+    <div><b>Ⅴ</b><span>Phase 3 현장 적용 (Sprint × 8)</span><small>MVP · Real Workflow · Adoption</small></div>
+    <div><b>+</b><span>부록 : 표준 템플릿</span><small>Phase별 6종 툴킷</small></div>
+  </div>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>2</span></div>
+</section>
+
+<!-- ========== Ⅰ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅰ</div>
+  <h2>FDE 컨설팅 서비스 개요</h2>
+  <div class="msg">FDE란 무엇이고, 롯데는 어떤 방식으로 하는가</div>
+  <ul><li>1.1 FDE 개념</li><li>1.2 글로벌·국내 사례</li><li>1.3 롯데형 FDE Framework</li><li>1.4 수행 원칙</li><li>1.5 수행 조직</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅰ. 개요 · 1.1 FDE 개념</div>
+  <h2>FDE(Forward Deployed Engineer)는 고객 현장에 상주하며 문제 정의부터 구현·정착까지 책임지는 엔지니어링 방식</h2>
+  <div class="body grid g2">
+    <div>
+      <div class="card">
+        <h4><span class="num">1</span>정의</h4>
+        <p>고객 조직에 <b>직접 배치(Forward Deployed)</b>되어 실제 업무 문제를 파악하고, 그 자리에서 솔루션을 만들고 배포·개선하는 엔지니어. 제품이 실제 운영에서 작동하게 만드는 <b>"마지막 1마일"</b>을 담당.</p>
+      </div>
+      <div class="card mt12">
+        <h4><span class="num">2</span>등장 배경</h4>
+        <p>2010년대 초 Palantir가 일반적인 SW 판매 방식으로는 풀리지 않는 고객 문제를 해결하기 위해 도입. 생성형 AI 확산 이후 OpenAI 등 AI 기업과 국내 IT서비스사로 확산.</p>
+      </div>
+      <div class="card mt12">
+        <h4><span class="num">3</span>롯데 FDE의 정의</h4>
+        <p>AX컨설턴트와 AI 엔지니어가 계열사 현장에 상주하여 <b>문제 발굴 → 설계 → 2주 Sprint 구현 → 성과 검증</b>을 반복하고, Agentic AI를 실무에 정착시키는 현장 상주형 AX 서비스.</p>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:24%">구분</th><th>일반 PoC</th><th style="background:var(--red)">FDE</th></tr>
+        <tr><td class="k">핵심 질문</td><td>기술이 작동하는가?</td><td><b>업무가 실제로 달라졌는가?</b></td></tr>
+        <tr><td class="k">일하는 곳</td><td>외부·회의실 중심</td><td>현업 옆, 현장 상주</td></tr>
+        <tr><td class="k">문제 정의</td><td>요구사항 문서 기반</td><td>관찰(Shadowing)·측정(DILO) 기반</td></tr>
+        <tr><td class="k">진행 방식</td><td>일괄 개발 후 시연</td><td>2주 단위 구현·검증 반복</td></tr>
+        <tr><td class="k">결과물</td><td>Demo</td><td>실사용 Agent + 성과 데이터</td></tr>
+        <tr><td class="k">성공 기준</td><td>정확도·기능 구현</td><td>업무시간·사용률·ROI</td></tr>
+        <tr><td class="k">종료 시점</td><td>시연 완료</td><td>현업 정착·운영 이관</td></tr>
+      </table>
+      <div class="callout mt16">FDE는 "AI를 만들어 주는 것"이 아니라 <b>"현장의 일이 실제로 바뀌게 만드는 것"</b>까지 책임진다.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅰ. 개요 · 1.2 글로벌·국내 사례</div>
+  <h2>FDE는 Palantir에서 시작해 AI 기업과 국내 IT서비스사로 확산 중</h2>
+  <div class="msg">공통점은 <b>"플랫폼 + 현장 상주 인력"</b>의 결합이며, 차별화는 현장 문제 정의 역량과 재사용 구조에서 나온다</div>
+  <div class="body">
+    <table>
+      <tr><th style="width:14%">구분</th><th style="width:36%">핵심 방식</th><th style="width:22%">특징</th><th>롯데 FDE 반영 포인트</th></tr>
+      <tr><td class="k">Palantir</td><td>현장 상주 FDE("Delta")가 플랫폼 기능을 조합해 고객 문제 해결. 1~5일 <b>Bootcamp</b>로 실제 데이터·과제를 즉시 구현</td><td>플랫폼 개발(Dev)과 현장 적용(Delta) 분업, 현장 → 제품 피드백 루프</td><td>현장 상주 원칙, Phase 0 AX Bootcamp, 현장 요구의 플랫폼 반영</td></tr>
+      <tr><td class="k">OpenAI 등<br>AI 기업</td><td>기업 고객의 업무 흐름에 LLM·AI Agent를 배포하도록 FDE 조직 운영</td><td>LLM 기반 업무 자동화·지원 중심</td><td>비정형·문서 업무의 Agent 적용 방식</td></tr>
+      <tr><td class="k">KT</td><td>AX 사업부문의 FDE 전환·대규모 육성 발표, 체험 공간(이노베이션 허브) → PoC → 현장 도입 경로</td><td>산업별 특화팀, 저비용 신속 PoC</td><td>계열사 전환 경로 설계, 도메인별 대응</td></tr>
+      <tr><td class="k">삼성SDS</td><td>AI 플랫폼(FabriX·Brity)과 FDE 결합, 관계사 레퍼런스 → 대외 확장</td><td>정량 성과 중심 사례 제시</td><td>LIT 플랫폼 연계, 성과 정량 검증</td></tr>
+      <tr><td class="k">글로벌<br>컨설팅사</td><td>Design Thinking + Agile Sprint, 현장 섀도잉·DILO로 숨은 Pain Point 발굴</td><td>문제 정의 방법론 체계화</td><td>Phase 1 발굴 기법</td></tr>
+    </table>
+    <div class="note">※ 국내 사례(KT·삼성SDS)의 인원·성과 수치는 공개 보도 기준이며, 보고서 인용 시 원문 확인 필요</div>
+  </div>
+  <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅰ. 개요 · 1.2 글로벌·국내 사례</div>
+  <h2>FDE는 두 갈래로 발전 : 데이터 통합 중심의 Palantir형 vs LLM·Agent 중심의 OpenAI형</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:16%">구분</th><th style="width:42%;background:var(--blue)">Palantir형 FDE</th><th style="background:var(--red)">OpenAI형 FDE</th></tr>
+      <tr><td class="k">핵심 관점</td><td><b>데이터 통합 및 병목 제거</b></td><td><b>LLM·AI 에이전트를 통한 업무 효율 극대화</b></td></tr>
+      <tr><td class="k">주 대상 데이터</td><td>정형·운영 데이터 — 설비 센서, 안전, 재고, 물류, 기간계 시스템(ERP·MES·WMS 등)</td><td>비정형 데이터 — 문서, 메일, 상담 기록, 규정, 보고서</td></tr>
+      <tr><td class="k">문제를 찾는 곳</td><td>시스템 간 데이터 단절, 운영 의사결정의 병목 구간</td><td>실무자의 반복 문서 작업, 정보 검색·판단 보조 업무</td></tr>
+      <tr><td class="k">주요 결과물</td><td>통합 데이터 모델 위의 운영 의사결정 지원 Agent·앱</td><td>업무 흐름에 들어간 생성·요약·분류·응대 Agent</td></tr>
+      <tr><td class="k">대표 성과 지표</td><td>리드타임, 재고·가동률, 안전 사고, 운영 비용</td><td>처리 시간, 처리량, 응답 품질, 사용률</td></tr>
+      <tr><td class="k">방법론 적용 특징</td><td>데이터 연계 비중이 커 Phase 2·S1~S2 기간 중요, Data 엔지니어 투입 ↑, 전략 과제 비중 ↑</td><td>데이터 준비 부담이 상대적으로 작아 Quick Win 과제 비중 ↑, 변화관리·사용 정착 비중 ↑</td></tr>
+    </table>
+    <div class="grid g2 mt16">
+      <div class="card blue"><h4><span class="tag b">화학 · 제조 · 물류 계열사</span> → Palantir형 FDE 프로토콜</h4><p>설비 센서, 안전 데이터, 재고, 물류 시스템 등 기존 계열사 내 <b>기간계 시스템의 데이터 통합 및 병목 제거</b> 관점에서 문제를 정의하고 해결책을 제시</p></div>
+      <div class="card red"><h4><span class="tag r">유통 · 식품 · 서비스 계열사</span> → OpenAI형 FDE 프로토콜</h4><p>마케팅, 고객센터, 기획, 정산 등 실무진의 <b>반복적인 문서 작업과 비정형 데이터 처리</b> 영역에서 LLM 및 AI 에이전트를 통한 업무 효율 극대화 관점으로 접근</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅰ. 개요 · 1.3 롯데형 FDE Framework</div>
+  <h2>롯데형 FDE Framework : 4 Phase + Gate 실행 체계 위에 LIT 플랫폼과 그룹 내 재사용을 결합</h2>
+  <div class="body">
+    <div class="callout gray" style="text-align:center;font-size:15px"><b>[목표]</b> 현장에 상주해 6개월 안에 <b style="color:var(--red)">'실제로 쓰이는 Agent'</b>로 업무 성과를 만든다</div>
+    <div class="card red mt12">
+      <h4><span class="num">①</span>4 Phase + Gate 구조 (실행 체계)</h4>
+      <div class="flow mt8">
+        <div class="st"><b>P0 착수 준비</b><span>착수 전 2주</span></div>
+        <div class="st"><b>P1 현장 문제 발굴</b><span>1개월</span></div>
+        <div class="st"><b>P2 과제 선정·설계</b><span>2주 · <span class="gate">◆G1</span></span></div>
+        <div class="st on"><b>P3 현장 적용</b><span>Sprint×8 · <span class="gate">◆G2 ◆G3</span></span></div>
+        <div class="st"><b>P4 성과 검증·확산</b><span>2주 · <span class="gate">◆G4</span></span></div>
+      </div>
+      <p class="small mt8">Gate마다 계속 / 조정 / 중단을 결정해 대규모 선투자 없이 리스크를 관리하고, 결과물은 Demo가 아니라 실사용(Adoption)까지 간다</p>
+    </div>
+    <div class="grid g2 mt12">
+      <div class="card blue">
+        <h4><span class="num">②</span>LIT 플랫폼 연계 (구현 기반)</h4>
+        <ul><li>FDE는 현장 문제 정의·설계, 구현은 <b>Onflow·CodeAgent</b> 위에서 표준 방식으로 신속하게</li><li>그룹 승인 LLM·연계·권한 체계를 미리 갖춰 보안 승인 기간 단축</li><li>현장에서 반복되는 요구를 플랫폼 공통 기능으로 반영(현장 → 플랫폼 피드백)</li><li>그룹 플랫폼 위에서 만들어 FDE 철수 후에도 운영 연속성 확보</li></ul>
+      </div>
+      <div class="card green">
+        <h4><span class="num">③</span>그룹 내 재사용 (확산 체계)</h4>
+        <ul><li>Agent Catalog · Prompt Library · 그룹 사례 Repository로 자산화</li><li>도메인(유통·화학·식품·호텔·물류) × 과제 유형별 패턴화</li><li>한 계열사에서 검증된 Agent를 유사 업무 계열사로 <b>이식</b>, Phase 1·2 단축</li><li>관리 지표 : 재사용 자산 수, 이식 건수, 이식 시 구축 기간 단축률</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅰ. 개요 · 1.3 롯데형 FDE Framework</div>
+  <h2>6개월(26주) 로드맵과 4개의 Gate</h2>
+  <div class="msg">Phase 1(4주) + Phase 2(2주) + Sprint 2주×8(16주) + Phase 4(2주) + 버퍼(2주), Phase 0는 착수 전 2주</div>
+  <div class="body">
+    <div class="gantt" id="gantt"></div>
+    <table class="mt20">
+      <tr><th style="width:18%">Gate</th><th style="width:16%">시점</th><th>판단 내용</th><th style="width:16%">판단 주체</th></tr>
+      <tr><td class="k"><span class="gate">◆</span> G1 투입 규모 확정</td><td>W6 (P2 종료)</td><td>대상 과제·투입 규모·KPI·일정 합의, 데이터 접근 승인</td><td>계열사 스폰서</td></tr>
+      <tr><td class="k"><span class="gate">◆</span> G2 Value Gate</td><td>W10 (S2 종료)</td><td>실데이터로 MVP 동작, 핵심 가치 가설 확인</td><td>EM + 현업 Champion</td></tr>
+      <tr><td class="k"><span class="gate">◆</span> G3 중간 점검</td><td>W14 (S4 종료)</td><td>품질 진척·실업무 연결 가능성 → 계속 / Pivot / Kill</td><td>계열사 스폰서</td></tr>
+      <tr><td class="k"><span class="gate">◆</span> G4 확산 판정</td><td>W24 (P4)</td><td>KPI·사용률·ROI·이관 준비도·계속 사용 의향</td><td>계열사 스폰서</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅰ. 개요 · 1.4 수행 원칙</div>
+  <h2>FDE 팀이 모든 단계에서 지키는 5가지 수행 원칙</h2>
+  <div class="msg">원칙은 프레임워크에 답이 없는 <b>애매한 상황에서의 판단 기준</b>이자, 계열사에 대한 일하는 방식의 약속</div>
+  <div class="body">
+    <table>
+      <tr><th style="width:20%">원칙</th><th style="width:30%">의미</th><th style="width:28%">방법론에서의 실행</th><th>하지 않는 것</th></tr>
+      <tr><td class="k">① 현장에서 답을 찾는다<br><span class="small">On-site</span></td><td>회의실 인터뷰가 아니라 실무자 옆에서 실제 일하는 방식을 보고 문제를 찾는다</td><td>현장 상주, Shadowing·DILO, 2주마다 현업 Demo</td><td>요구사항 문서만 받아 개발</td></tr>
+      <tr><td class="k">② 작게 만들고 빨리 검증한다<br><span class="small">Sprint</span></td><td>완벽한 설계보다 2주 단위로 만들고 보여 주고 고친다</td><td>Sprint×8, G2 Value Gate, G3 중간 점검</td><td>수개월 개발 후 일괄 공개</td></tr>
+      <tr><td class="k">③ 데모가 아니라 성과로 말한다<br><span class="small">Outcome over Demo</span></td><td>"AI가 작동하는가"가 아니라 "업무가 얼마나 달라졌는가"로 판단한다</td><td>Baseline, KPI 사전 합의, 실사용률, ROI</td><td>정확도·시연 성공만으로 종료</td></tr>
+      <tr><td class="k">④ 사람을 돕는 AI를 만든다<br><span class="small">AI Co-Pilot</span></td><td>Agent는 반복 업무를 덜어 주고, 최종 판단은 사람이 한다</td><td>Human-in-the-loop, 변화관리, 절감 = 재배치</td><td>성과를 인력 감축으로 표현</td></tr>
+      <tr><td class="k">⑤ 현업과 함께 만들고 현업에 남긴다<br><span class="small">Co-work & 내재화</span></td><td>현업 Champion이 결정에 참여하고, 철수 후에도 현업이 운영한다</td><td>Champion = Product Owner, 페어워킹, 운영 이관</td><td>FDE만 아는 상태로 철수</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅰ. 개요 · 1.5 수행 조직</div>
+  <h2>계열사별 현장 상주 FDE Pod + 공통 지원 Pool + 현업 조직의 3층 구조</h2>
+  <div class="body grid" style="grid-template-columns:1.05fr 1fr">
+    <div>
+      <div class="card" style="text-align:center"><b>거버넌스</b> <span class="small">· LIT 서비스 Owner(AX컨설팅팀장) · FDE PMO · 계열사 스폰서(임원)</span></div>
+      <div class="grid g3 mt8">
+        <div class="card red" style="text-align:center"><b>A 계열사 Pod</b><p class="small">EM · AX컨설턴트 · AI엔지니어</p></div>
+        <div class="card red" style="text-align:center"><b>B 계열사 Pod</b><p class="small">EM · AX컨설턴트 · AI엔지니어</p></div>
+        <div class="card red" style="text-align:center"><b>C 계열사 Pod</b><p class="small">EM · AX컨설턴트 · AI엔지니어</p></div>
+      </div>
+      <div class="card blue mt8" style="text-align:center"><b>공통 지원 Pool</b> <span class="small">· LIT 플랫폼(Onflow·CodeAgent) · Data 엔지니어 · 보안·아키텍처</span></div>
+      <div class="card green mt8" style="text-align:center"><b>계열사 현업</b> <span class="small">· 현업 Champion(Owner) · 실무 TF · IT·보안 담당</span></div>
+      <table class="mt12">
+        <tr><th>역할</th><th class="c">P0</th><th class="c">P1</th><th class="c">P2</th><th class="c">P3</th><th class="c">P4</th></tr>
+        <tr><td class="k">EM</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td class="k">AX 컨설턴트</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">○</td><td class="c">●</td></tr>
+        <tr><td class="k">AI 엔지니어</td><td class="c">–</td><td class="c">○</td><td class="c">●</td><td class="c">●</td><td class="c">○</td></tr>
+        <tr><td class="k">플랫폼·Data</td><td class="c">○</td><td class="c">–</td><td class="c">○</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td class="k">현업 Champion</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:30%">역할</th><th>책임</th></tr>
+        <tr><td class="k">EM</td><td>과제 전체 책임, 현업 관계, 범위·일정, Gate 판단 준비</td></tr>
+        <tr><td class="k">AX 컨설턴트</td><td>Shadowing·DILO, 문제 정의, To-Be 설계, 변화관리, <b>Value 검증</b>(Baseline·KPI·ROI) 겸임</td></tr>
+        <tr><td class="k">AI 엔지니어 1~2명</td><td>Agent 설계·개발, 프롬프트·워크플로우, 품질 평가, 현업 페어워킹</td></tr>
+        <tr><td class="k">LIT 플랫폼 담당</td><td>플랫폼 환경, 시스템 연동, 배포·운영 이관</td></tr>
+        <tr><td class="k">Data 엔지니어</td><td>데이터 연계·정제, 성과 측정 데이터 수집</td></tr>
+        <tr><td class="k">현업 Champion</td><td>요구 결정(Product Owner), Sprint Review, 내재화 대상 · <b>주 4시간+</b></td></tr>
+        <tr><td class="k">실무 TF 3~5명</td><td>관찰·기록 협조, 테스트·피드백, 실사용 · 주 2시간 내외</td></tr>
+      </table>
+      <div class="callout mt12">규모 예시 : 3개 계열사 동시 수행 시 Pod 3개(약 10명) + 지원 Pool 2~3명 + PMO 1명(겸임) ≈ <b>12~14명</b>. 인력이 부족하면 계열사별 착수를 1~2개월씩 순차 투입</div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>10</span></div>
+</section>
+
+<!-- ========== Ⅱ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅱ</div>
+  <h2>시범사업 운영체계 (Phase 0)</h2>
+  <div class="msg">Phase 1 첫날부터 현장에서 바로 일할 수 있도록, 착수 전 2주 동안 관계·사람·보안·환경을 준비한다</div>
+  <ul><li>2.1 착수 워크숍 · AX Bootcamp</li><li>2.2 변화관리</li><li>2.3 보안·데이터 접근 체계</li><li>2.4 개발환경 · 상주 운영 규칙</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>11</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅱ. 운영체계 · 2.1 착수 워크숍 · AX Bootcamp</div>
+  <h2>착수 워크숍으로 합의하고(머리), AX Bootcamp로 체감한다(손)</h2>
+  <div class="body grid g2">
+    <div class="card">
+      <h4><span class="tag">W-2 · 반나절</span> 착수 워크숍 (Kick-off)</h4>
+      <p><b>목적</b> 목표·범위·일하는 방식 공식 합의, 현업 우려 해소, 연락 체계 구축<br><b>참석</b> 스폰서, 현업 Champion·실무 TF, IT·보안, FDE Pod</p>
+      <table class="mt8">
+        <tr><th>진행</th><th style="width:22%">시간</th></tr>
+        <tr><td>스폰서 메시지 (왜 하는가, "인력 감축 목적 아님")</td><td>10분</td></tr>
+        <tr><td>FDE 소개 : 일하는 방식, 6개월 로드맵, Gate</td><td>20분</td></tr>
+        <tr><td>Co-Pilot 관점 세션 (AI = 조력자)</td><td>20분</td></tr>
+        <tr><td>수행 원칙 · 현업 참여 요청 사항</td><td>15분</td></tr>
+        <tr><td>업무 현황 공유, Pain Point 초벌 토론</td><td>40분</td></tr>
+        <tr><td>Phase 1 일정 합의 (Shadowing·DILO 대상)</td><td>20분</td></tr>
+        <tr><td><b>데이터·시스템 접근 요청 목록 확인</b></td><td>15분</td></tr>
+      </table>
+      <p class="small mt8">산출물 : 착수 합의서, Phase 1 세부 일정, 데이터 접근 요청 목록, 연락 체계</p>
+    </div>
+    <div class="card red">
+      <h4><span class="tag r">W-1 · 2~3일</span> AX Bootcamp</h4>
+      <p><b>배경</b> Palantir Bootcamp(실제 과제로 즉시 구현)를 롯데에 맞게 변형 — 영업이 아닌 <b>현업 참여와 과제 가설 확인</b>이 목적</p>
+      <table class="mt8">
+        <tr><th style="width:18%">일차</th><th>내용</th></tr>
+        <tr><td><b>Day 1</b></td><td>Agentic AI 기초, LIT 플랫폼 소개, 사례 → 실습 주제 1~2개 선정</td></tr>
+        <tr><td><b>Day 2</b></td><td>샘플 데이터로 FDE + 현업이 함께 Agent 제작</td></tr>
+        <tr><td><b>Day 3</b></td><td>팀별 시연(스폰서 참석), 회고</td></tr>
+      </table>
+      <ul class="mt8"><li>산출물 : 프로토타입 1~2개, 과제 후보, <b>Champion 후보</b>, 데이터 이슈</li><li>Bootcamp 결과는 <b>가설</b> — Phase 1에서 반드시 검증</li><li>샘플·마스킹 데이터 사용, 과장된 기대 관리</li><li>프로토타입은 참고용이며, Quick MVP는 설계서 기반으로 새로 시작</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅱ. 시범사업 운영체계</span><span>12</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅱ. 운영체계 · 2.2 변화관리</div>
+  <h2>FDE 실패의 주원인은 기술보다 사람 — 변화관리는 6개월 내내 이어지는 활동</h2>
+  <div class="msg">불안 · 추가 업무 부담 · 불신 · 시범사업 피로감 · 습관이 풀리지 않으면 <b>실사용률이 오르지 않고 성과 검증에 실패</b></div>
+  <div class="body grid" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <table>
+        <tr><th style="width:20%">대상</th><th style="width:34%">주된 우려</th><th>핵심 메시지</th></tr>
+        <tr><td class="k">임원</td><td>성과 불확실</td><td>Gate마다 성과를 확인하고 계속 여부 결정</td></tr>
+        <tr><td class="k">팀장</td><td>팀 업무 차질, 인력 축소</td><td>반복 업무를 줄여 핵심 업무에 집중</td></tr>
+        <tr><td class="k">실무자</td><td>대체·평가·추가 부담</td><td>AI는 조력자, 최종 판단은 여러분</td></tr>
+        <tr><td class="k">IT·보안</td><td>보안 사고, 운영 부담</td><td>그룹 표준 플랫폼·보안 기준 위에서 구축</td></tr>
+      </table>
+      <div class="card red mt12">
+        <h4>핵심 장치</h4>
+        <ul><li><b>"절감 = 재배치"</b> 원칙을 스폰서가 공식 선언</li><li>Champion 네트워크 — 동료 지원, 확산 전도사</li><li>피드백 반영을 매 Review마다 가시화</li><li>현업 부담 최소화 — FDE가 찾아가는 방식</li><li>저항 신호 모니터링 — 사용률 정체, '우려·불안' 피드백 증가</li></ul>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:18%">Phase</th><th style="width:14%">단계</th><th>주요 활동</th></tr>
+        <tr><td class="k">P0</td><td>인식</td><td>스폰서 메시지, Co-Pilot 세션, Bootcamp 체험, 사전 인식 설문</td></tr>
+        <tr><td class="k">P1</td><td>이해</td><td>"평가가 아닌 지원" 사전 안내·동의, 현업 목소리를 문제 정의서에 원문 반영</td></tr>
+        <tr><td class="k">P2</td><td>참여</td><td>To-Be 공동 설계, <b>사람이 판단할 지점(HITL)을 현업이 결정</b></td></tr>
+        <tr><td class="k">P3</td><td>체험·정착</td><td>현업이 Demo 직접 조작, 반영 결과 공유, 사용 교육, Champion 동료 지원</td></tr>
+        <tr><td class="k">P4</td><td>확산</td><td>성공 사례(절감 시간 활용) 공유, 우수 사용자 인정, 사후 인식 설문</td></tr>
+      </table>
+      <p class="small mt12"><b>측정</b> P0·P4 인식 설문 비교, 실사용률, 만족도, 우려 피드백 추이<br><b>산출물</b> 이해관계자 맵, 커뮤니케이션 계획, 현업 FAQ, 사용자 교육 자료</p>
+      <p class="note">※ 업무 방식이 크게 바뀌는 과제는 Phase 0에서 계열사 인사 부서와 노사 협의 필요 여부 확인</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅱ. 시범사업 운영체계</span><span>13</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅱ. 운영체계 · 2.3 보안·데이터 접근 체계</div>
+  <h2>사람·LLM·Agent 실행의 3중 리스크를 Phase 0에서 체계화한다</h2>
+  <div class="msg">보안 승인은 <b>가장 흔한 일정 지연 원인</b> — 착수 워크숍에서 요청을 시작하고 Phase 2까지 확보 완료를 목표로</div>
+  <div class="body grid g2">
+    <div>
+      <table>
+        <tr><th style="width:22%">데이터 등급</th><th style="width:30%">예</th><th style="width:18%">LLM 입력</th><th>처리 기준</th></tr>
+        <tr><td class="k">공개·일반</td><td>규정집, 공개 자료</td><td>가능</td><td>제한 없음</td></tr>
+        <tr><td class="k">내부</td><td>매출·재고, 업무 문서</td><td>승인 LLM만</td><td>계열사 환경 밖 반출 금지</td></tr>
+        <tr><td class="k">기밀</td><td>원가, 계약 조건</td><td>승인 시</td><td>최소 범위, 별도 승인</td></tr>
+        <tr><td class="k">개인정보</td><td>고객·임직원 정보</td><td>원칙적 불가</td><td>마스킹·가명처리 후, 별도 승인</td></tr>
+      </table>
+      <div class="card mt12">
+        <h4>접근 절차 (최소 권한 · 기한부)</h4>
+        <p class="small">요청 → 데이터 Owner 승인 → 보안 검토 → 조회 전용 계정 발급 → 기한 관리 → 종료 시 회수</p>
+      </div>
+      <p class="note">※ LIT와 계열사는 별도 법인 — 계열사 데이터 처리의 계약·법적 근거(예 : 개인정보 처리 위탁)는 계열사 법무·개인정보보호 담당과 확인</p>
+    </div>
+    <div class="grid" style="gap:10px">
+      <div class="card"><h4><span class="num">1</span>LLM 사용 보안</h4><p>그룹 승인 LLM 환경만 사용, 외부 공개 AI 서비스 입력 금지, 학습 미사용 조건 확인, 개인정보 사전 마스킹, 로그 등급 관리</p></div>
+      <div class="card"><h4><span class="num">2</span>Agent 권한·Guardrail</h4><p>Agent도 최소 권한, 쓰기·실행(발주·결재·발송)은 반드시 사람 확인(HITL), 실행 로그·감사 — Agent 설계서에 과제별 명시</p></div>
+      <div class="card"><h4><span class="num">3</span>FDE 인력 보안</h4><p>보안서약·NDA, 계열사 PC·망 사용, 관찰 기록 익명화·촬영 제한, 종료 시 계정 회수·데이터 파기 확인</p></div>
+      <div class="card red"><h4>제언 : 그룹 'FDE 보안 표준'</h4><p>등급 기준·승인 LLM 환경·Agent 권한 원칙을 그룹 보안 조직과 한 번 표준화 → 계열사는 차이만 검토</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅱ. 시범사업 운영체계</span><span>14</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅱ. 운영체계 · 2.4 개발환경 · 상주 운영 규칙</div>
+  <h2>Sprint 1 전에 환경을, Phase 1 첫날 전에 현장에서 일하는 약속을 준비한다</h2>
+  <div class="body grid g2">
+    <div>
+      <table>
+        <tr><th style="width:24%">개발환경 영역</th><th>내용</th><th style="width:18%">완료 목표</th></tr>
+        <tr><td class="k">LIT 플랫폼</td><td>Onflow·CodeAgent 프로젝트 공간, 계정</td><td>P0</td></tr>
+        <tr><td class="k">LLM 연결</td><td>그룹 승인 LLM, 사용량·비용 모니터링</td><td>P0</td></tr>
+        <tr><td class="k">샘플 데이터</td><td>마스킹·샘플 데이터 (Bootcamp·초기 개발)</td><td>P0</td></tr>
+        <tr><td class="k">환경 분리</td><td>개발 / 검증 / 운영</td><td>P0~P2</td></tr>
+        <tr><td class="k">시스템 연계</td><td>네트워크, API·DB 조회 계정</td><td>P1~P2</td></tr>
+        <tr><td class="k">형상·평가</td><td>소스·프롬프트 버전 관리, 평가셋 저장소</td><td>P2~S1</td></tr>
+        <tr><td class="k">로그</td><td>실행·오류·<b>사용량(실사용률 측정)</b></td><td>S1~S3</td></tr>
+      </table>
+      <div class="callout mt12">제언 : <b>FDE 표준 환경 템플릿</b>(프로젝트 구조·공통 연계·평가 도구·로그 설정)으로 계열사마다 처음부터 만들지 않는다</div>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:24%">상주 규칙</th><th>내용</th></tr>
+        <tr><td class="k">상주 형태</td><td>P1 주 4~5일 · P2 주 3~4일 · P3 주 3~4일 + 원격(Review·테스트일 필수 현장) · P4 주 2~3일. 현업 업무 리듬에 맞춤</td></tr>
+        <tr><td class="k">공간·장비</td><td>현업 가까운 자리, 출입증·PC·네트워크</td></tr>
+        <tr><td class="k">소통</td><td>창구 단일화(EM·Champion), 현업 메신저 사용, 응답 원칙</td></tr>
+        <tr><td class="k">현업 시간 존중</td><td>관찰·인터뷰 사전 예약, 바쁜 시간 회피, FDE가 찾아감</td></tr>
+        <tr><td class="k">행동 수칙</td><td>보안·조직 문화 준수, 현업 비판 금지, 발언 익명 사용, 범위 밖 요청은 EM 통해 백로그로</td></tr>
+        <tr><td class="k">기록·내부 연결</td><td>현장 노트, 주간 보고, 주 1회 FDE 내부 회의</td></tr>
+        <tr><td class="k">철수</td><td>인수인계, 장비·계정 반납, 데이터 파기 확인</td></tr>
+      </table>
+      <p class="small mt8">산출물 : 개발환경 준비 체크리스트, 상주 운영 가이드(1~2p), 연락 체계표</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅱ. 시범사업 운영체계</span><span>15</span></div>
+</section>
+
+<!-- ========== Ⅲ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅲ</div>
+  <h2>Phase 1 현장 문제 발굴 (1개월)</h2>
+  <div class="msg">"AI로 무엇을 할까"가 아니라 "현업이 무엇 때문에 힘든가"에서 출발해, 근거와 숫자로 문제를 정의한다</div>
+  <ul><li>3.1 Shadowing</li><li>3.2 DILO</li><li>3.3 Pain Point 도출</li><li>3.4 Baseline 측정</li><li>3.5 AI 적합성 평가</li><li>3.6 과제 유형 분류</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>16</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅲ. Phase 1 · 개요</div>
+  <h2>관찰(Shadowing)과 측정(DILO)으로 Pain Point와 Baseline을 확보하고 현장 문제 정의서로 확정</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><b>3.1 Shadowing</b><span>왜·어떻게 일하는가 (정성)</span></div>
+      <div class="st"><b>3.2 DILO</b><span>어디에 얼마나 쓰는가 (정량)</span></div>
+      <div class="st"><b>3.3 Pain Point</b><span>워크숍·Process Map·원인 분석</span></div>
+      <div class="st on"><b>3.4 Baseline</b><span>6개월 후 성과의 기준값</span></div>
+      <div class="st"><b>3.5~3.6 분류</b><span>AI 적합성·과제 유형</span></div>
+    </div>
+    <div class="grid g2 mt20">
+      <table>
+        <tr><th style="width:14%">주차</th><th>활동</th><th style="width:28%">결과</th></tr>
+        <tr><td class="k">W1</td><td>대상 직무·업무 선정, 현업 인터뷰, DILO 본인 기록 시작(1~2주)</td><td>관찰 대상 확정</td></tr>
+        <tr><td class="k">W2</td><td>직무별 Shadowing(0.5~1일), 관찰자 DILO 병행</td><td>관찰 기록지</td></tr>
+        <tr><td class="k">W3</td><td>DILO 집계, AS-IS Process Map, Pain Point 워크숍</td><td>Pain Point 종합표, Baseline 초안</td></tr>
+        <tr><td class="k">W4</td><td>AI 적합성·과제 유형 분류, 문제 정의서 작성, 현업 확인</td><td><b>현장 문제 정의서</b></td></tr>
+      </table>
+      <div>
+        <div class="card red">
+          <h4>Phase 1 완료 기준</h4>
+          <ul><li>문제 정의서 3건 이상 현업 확인·확정 (후보 5~10건에서 시작)</li><li>각 문제에 출처가 명시된 Baseline 확보</li><li>주요 과제 후보의 데이터 접근 요청 진행 중</li><li>현업 Champion 후보 지정</li></ul>
+        </div>
+        <div class="card mt12">
+          <h4>자주 하는 실수</h4>
+          <ul><li>해결책(Bootcamp 결과)에 문제를 끼워 맞추기</li><li>관찰 없이 인터뷰만 하기</li><li>Baseline을 "나중에" 미루기 — 적용 후엔 재측정 불가</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅲ. Phase 1 현장 문제 발굴</span><span>17</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅲ. Phase 1 · 3.1 Shadowing · 3.2 DILO</div>
+  <h2>Shadowing으로 문제를 발견하고, DILO로 문제의 크기를 잰다</h2>
+  <div class="body grid g2">
+    <div class="card">
+      <h4><span class="num">1</span>Shadowing (현장 관찰)</h4>
+      <p>실무자 옆에서 실제 일하는 모습을 관찰 — 사람들은 <b>말하는 것과 실제로 하는 것이 다르다</b></p>
+      <p class="mt8"><b>Agent 기회 신호</b></p>
+      <ul><li>여러 시스템·화면을 오가는 구간</li><li>복사·붙여넣기, 수기 입력, 엑셀 재가공</li><li>메신저·전화로 묻고 기다리는 시간</li><li>규정·매뉴얼을 찾아보는 시간</li><li>개인 꼼수(Workaround), 특정인만 아는 암묵지</li></ul>
+      <p class="mt8"><b>운영</b> 직무당 0.5~1일(바쁜 날 포함), "지금 왜 이걸 하세요?" 질문 병행, 사전 동의·"평가 아님" 안내</p>
+    </div>
+    <div class="card">
+      <h4><span class="num">2</span>DILO (Day in the Life Of)</h4>
+      <p>하루를 10~15분 단위로 기록해 시간 배분을 정량화 (본인 기록 1~2주 + 관찰자 기록)</p>
+      <table class="mt8">
+        <tr><th>업무 유형 (예 : 유통 MD, 가상)</th><th class="c">시간</th><th class="c">비중</th><th class="c">Agent</th></tr>
+        <tr><td>데이터 조회·엑셀 가공</td><td class="c">2.0h</td><td class="c">25%</td><td class="c">높음</td></tr>
+        <tr><td>협력사 메일·메신저 응대</td><td class="c">1.5h</td><td class="c">19%</td><td class="c">중간</td></tr>
+        <tr><td>보고서·품의서 작성</td><td class="c">1.5h</td><td class="c">19%</td><td class="c">높음</td></tr>
+        <tr><td>상품 기획·협상 (핵심 업무)</td><td class="c">2.0h</td><td class="c">25%</td><td class="c">보조</td></tr>
+        <tr><td>회의</td><td class="c">1.0h</td><td class="c">12%</td><td class="c">일부</td></tr>
+      </table>
+      <div class="callout mt8">DILO 결과가 곧 <b>Baseline</b> — 6개월 후 같은 방식으로 재측정해 성과를 증명</div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅲ. Phase 1 현장 문제 발굴</span><span>18</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅲ. Phase 1 · 3.3 Pain Point · 3.4 Baseline</div>
+  <h2>현상이 아닌 원인까지 내려가고, 같은 방법으로 다시 잴 수 있는 Baseline을 남긴다</h2>
+  <div class="body grid g2">
+    <div>
+      <div class="card">
+        <h4>3.3 Pain Point 도출 방법</h4>
+        <ul><li>현업 인터뷰 (직무별 1~2명, 30~60분)</li><li><b>Pain Point 워크숍</b> — 관찰·DILO 결과를 현업과 함께 검증</li><li>AS-IS Process Map — 병목·단절 구간 시각화</li><li>월 총 소요시간 = 빈도 × 1회 소요 × 인원</li></ul>
+        <div class="callout gray mt8">"엑셀 작업이 많다"는 <b>현상</b>, "시스템 간 데이터가 연계되지 않는다"가 <b>원인</b></div>
+      </div>
+      <table class="mt12">
+        <tr><th style="width:26%">도메인 유형</th><th>주로 보는 Pain Point (예)</th></tr>
+        <tr><td class="k">제조·화학·물류</td><td>설비 점검 기록, 품질 이상 분석, 안전 규정 확인, 공정·재고·배차 데이터 수작업 취합</td></tr>
+        <tr><td class="k">유통·식품·서비스</td><td>매출·재고 리포트, 고객 VOC 대응, 마케팅 문구, 발주·행사 기획, 협력사 응대</td></tr>
+        <tr><td class="k">오피스·지원</td><td>품의·보고서 작성, 정산·증빙 검증, 규정 검색, 회의록</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card red">
+        <h4>3.4 Baseline 측정 — 시범사업에서 가장 중요한 단계</h4>
+        <table class="mt8">
+          <tr><th style="width:24%">영역</th><th>측정 예</th></tr>
+          <tr><td class="k">업무시간</td><td>처리 리드타임 (분/건, 분/일)</td></tr>
+          <tr><td class="k">생산성</td><td>처리량, 자동화율</td></tr>
+          <tr><td class="k">품질</td><td>오류·재작업·정정 건수</td></tr>
+          <tr><td class="k">활용</td><td>현재 사용 도구·방식</td></tr>
+          <tr><td class="k">확장성</td><td>같은 업무 수행 부서·인원 수</td></tr>
+        </table>
+        <ul class="mt8"><li>사후 측정과 <b>같은 방법·대상·기간 길이</b></li><li>측정값마다 출처 기록 (DILO / 시스템 로그 / 현업 추정)</li><li>시즌성 등 외부 요인 메모 → Phase 4 기여분 분리에 사용</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅲ. Phase 1 현장 문제 발굴</span><span>19</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅲ. Phase 1 · 3.5 AI 적합성 평가 · 3.6 과제 유형 분류 · 산출물</div>
+  <h2>모든 문제가 AI 과제는 아니다 — 해결 수단을 분류하고 현장 문제 정의서로 확정한다</h2>
+  <div class="body grid g2">
+    <div>
+      <p class="small"><b>평가 항목(1~5점)</b> 데이터 접근성 · 규칙성 · 판단 복잡도 · 시스템 연계 필요성 · 오류 허용도 · 빈도·규모</p>
+      <table class="mt8">
+        <tr><th style="width:28%">분류</th><th style="width:38%">의미</th><th>예</th></tr>
+        <tr><td class="k">규칙 기반 자동화</td><td>규칙이 고정된 반복 처리</td><td>정해진 양식 데이터 이관</td></tr>
+        <tr><td class="k">단일 LLM</td><td>생성·요약·검색 한 단계</td><td>회의록 요약, 규정 Q&amp;A</td></tr>
+        <tr class="hl"><td class="k">Agentic AI</td><td>다단계 판단 + 여러 시스템 연계</td><td>조회 → 이상 판단 → 리포트·알림</td></tr>
+        <tr><td class="k">AI 부적합</td><td>데이터 부재, 오류 허용도 매우 낮음</td><td>데이터 정비·프로세스 개선 선행</td></tr>
+      </table>
+      <p class="note">※ AI 부적합 문제도 <b>비 AI 개선 과제</b>로 계열사에 전달 — 현업에게는 가치 있는 결과</p>
+      <table class="mt12">
+        <tr><th style="width:36%">과제 유형 (3.6)</th><th>예</th></tr>
+        <tr><td class="k">Domain AX</td><td>품질·공정·안전 등 산업 전문 업무</td></tr>
+        <tr><td class="k">Customer·Operation AX</td><td>VOC, 주문, 재고 등 고객·운영 업무</td></tr>
+        <tr><td class="k">Knowledge·Decision AX</td><td>분석·보고 등 지식·의사결정 지원</td></tr>
+      </table>
+    </div>
+    <div class="card red">
+      <h4>산출물 : 현장 문제 정의서 (문제 1건당 1부)</h4>
+      <div class="callout" style="background:#fff">[누가] [어떤 상황에서] [무엇을 하려 할 때] [어떤 어려움] 때문에 [어떤 결과]가 발생한다</div>
+      <ol style="padding-left:18px" class="mt8">
+        <li>문제 정의 (Job-to-be-Done)</li><li>AS-IS 업무 흐름</li><li>현장 근거 (관찰·DILO·현업 발언 원문)</li><li>근본 원인</li><li>영향도·Baseline (월 총 소요시간)</li><li>해결 방향 가설 (To-Be, HITL)</li><li>AI 적합성 평가 (권고 분류 자동)</li><li>제약사항·리스크</li><li>확산 가능성 (그룹 내 유사 업무)</li><li><b>현업 Owner 확인 → '확정'</b></li>
+      </ol>
+      <p class="small mt8">템플릿 : Shadowing·DILO 템플릿, 현장 문제 정의서 (부록)</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅲ. Phase 1 현장 문제 발굴</span><span>20</span></div>
+</section>
+
+<!-- ========== Ⅳ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅳ</div>
+  <h2>Phase 2 과제 선정 및 설계 (2주)</h2>
+  <div class="msg">무엇을 할지 고르고, 어떻게 만들지 설계하고, 성공 기준을 미리 합의한다 → Gate 1</div>
+  <ul><li>4.1 우선순위 평가</li><li>4.2 To-Be · Agent 설계</li><li>4.3 KPI · Gate 기준 합의</li><li>4.4 수행계획 수립</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>21</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅳ. Phase 2 · 4.1 우선순위 평가</div>
+  <h2>Gate(필수 조건) 확인 후 효과성 × 실현 가능성 × 확산성으로 평가하고 Wave를 배정한다</h2>
+  <div class="body grid" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <div class="callout gray"><b>필수 조건</b> 데이터 접근 가능 + 현업 Owner 지정 — 하나라도 미충족이면 점수와 무관하게 착수 불가</div>
+      <table class="mt12">
+        <tr><th style="width:24%">축 (가중치 초안)</th><th>평가 항목 (각 1~5점)</th></tr>
+        <tr><td class="k">효과성 40%</td><td>시간 절감 규모(월 총 소요시간 자동 산정), 품질·리스크 개선, 현업 니즈, 전략 정합성</td></tr>
+        <tr><td class="k">실현 가능성 40%</td><td>데이터 확보, 시스템 연계 난이도, 기술 적합성(LIT 플랫폼), 현업 참여 의지, 보안 제약, <b>6개월 내 성과 가시성</b></td></tr>
+        <tr><td class="k">확산성 20%</td><td>그룹 내 재사용성, 계열사 내 확대성</td></tr>
+      </table>
+      <ul class="mt12"><li><b>FDE와 현업이 함께 채점</b> — 현업이 고른 과제여야 참여도가 높다</li><li>계열사당 Wave 1은 <b>1~2개</b> — 개수보다 확실한 성공 사례</li><li>Palantir형 과제는 데이터 연계 난이도를, OpenAI형 과제는 사용 정착 가능성을 특히 주의 깊게 본다</li></ul>
+    </div>
+    <div>
+      <div class="grid g2" style="gap:8px">
+        <div class="card amber" style="min-height:120px"><h4>② 전략 과제</h4><p>효과성 ↑ · 실현 가능성 ↓<br>→ 선결과제 해결 후 <b>Wave 2(S5~)</b> 또는 차년도</p></div>
+        <div class="card green" style="min-height:120px"><h4>① Quick Win</h4><p>효과성 ↑ · 실현 가능성 ↑<br>→ <b>Wave 1</b>, Sprint 1부터 착수</p></div>
+        <div class="card" style="min-height:120px"><h4>④ 보류</h4><p>효과성 ↓ · 실현 가능성 ↓<br>→ 보류, 비 AI 개선 검토</p></div>
+        <div class="card blue" style="min-height:120px"><h4>③ 보완 과제</h4><p>효과성 ↓ · 실현 가능성 ↑<br>→ 범위 확대·묶음 과제화</p></div>
+      </div>
+      <p class="small c mt8">← 실현 가능성 (기준점 3.5) →　　↑ 효과성 (기준점 3.5)</p>
+      <p class="small mt12">템플릿 : 과제 우선순위 평가표 (매트릭스 차트 자동 생성)</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅳ. Phase 2 과제 선정 및 설계</span><span>22</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅳ. Phase 2 · 4.2 Agent 설계 · 4.3 KPI · Gate 합의</div>
+  <h2>사람과 Agent의 역할을 현업과 함께 정하고, 성공 기준은 착수 전에 합의한다</h2>
+  <div class="body grid g2">
+    <div class="card">
+      <h4>4.2 To-Be 시나리오 · Agent 설계서</h4>
+      <p>To-Be : 적용 후 현업의 하루가 어떻게 바뀌는지 그린다<br><span class="small">예) "출근하면 리포트가 이미 와 있고, MD는 이상 항목 확인부터 시작한다"</span></p>
+      <table class="mt8">
+        <tr><th style="width:30%">설계 항목</th><th>내용</th></tr>
+        <tr><td class="k">개요</td><td>목적, 사용자, 실행 트리거, 입력→출력, 플랫폼(Onflow·CodeAgent)</td></tr>
+        <tr><td class="k">처리 흐름</td><td>단계별 수행 주체(Agent/사람), 도구, <b>HITL 지점</b></td></tr>
+        <tr><td class="k">연계·권한</td><td>시스템·데이터, 접근 방식, 읽기/쓰기, 개인정보, 확보 상태</td></tr>
+        <tr><td class="k">Guardrail</td><td>금지 행위, 권한 제한, 개인정보 처리, 오류 시 처리, 로그</td></tr>
+        <tr><td class="k">품질 평가</td><td>평가셋 규모·출처, 합격선, 평가 주기</td></tr>
+      </table>
+      <p class="small mt8">설계 단계에서 <b>보안·IT 검토</b> 완료 — Sprint에서 권한 문제로 멈추지 않도록</p>
+    </div>
+    <div>
+      <div class="card red">
+        <h4>4.3 KPI 정의 — 5개 영역</h4>
+        <p>업무시간 · 생산성 · 품질 · <b>활용(실사용률 필수)</b> · 확장성<br><span class="small">지표마다 Baseline, 목표, 측정 방법, 측정 시점, 담당을 함께 정한다</span></p>
+        <div class="callout mt8" style="background:#fff">합의한 KPI·기준은 <b>사후에 바꾸지 않는다</b> — 결과를 보고 기준을 바꾸면 성과 검증의 신뢰가 무너진다</div>
+      </div>
+      <table class="mt12">
+        <tr><th style="width:28%">Gate</th><th>사전 합의 판단 기준</th></tr>
+        <tr><td class="k">G2 Value Gate</td><td>실데이터 동작, 가치 가설 확인, Champion 평가</td></tr>
+        <tr><td class="k">G3 중간 점검</td><td>품질 진척, 실업무 연결, 리스크 해소 → 계속/Pivot/Kill</td></tr>
+        <tr><td class="k">G4 확산 판정</td><td>KPI, 사용률, ROI, 이관 준비도, 계속 사용 의향</td></tr>
+      </table>
+      <p class="note">※ "정확도 95%"보다 "작성시간 45분 → 10분, 실사용률 80%"가 임원과 현업 모두에게 와닿는다</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅳ. Phase 2 과제 선정 및 설계</span><span>23</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅳ. Phase 2 · 4.4 수행계획 수립 · Gate 1</div>
+  <h2>FDE 수행계획서 승인(Gate 1)을 받아야 Sprint를 시작한다</h2>
+  <div class="body grid g2">
+    <div>
+      <table>
+        <tr><th style="width:26%">수행계획서 구성</th><th>핵심 내용</th></tr>
+        <tr><td class="k">1. 사업 개요</td><td>배경·목적, <b>In / Out of Scope</b>, 전제 조건, 대상 과제, 산출물, 승인</td></tr>
+        <tr><td class="k">2. 수행 조직</td><td>역할·투입률, Phase별 투입, RACI, <b>현업 참여 시간 공식 합의</b></td></tr>
+        <tr><td class="k">3. 일정</td><td>26주 간트, Gate 1~4</td></tr>
+        <tr><td class="k">4. Sprint 계획</td><td>Sprint 8회 단계·목표·완료 기준, 운영 리듬</td></tr>
+        <tr><td class="k">5. Agent 설계서</td><td>과제별 Agent 설계 (4.2)</td></tr>
+        <tr><td class="k">6. KPI·Gate</td><td>과제별 KPI, Gate 판단 기준</td></tr>
+        <tr><td class="k">7. 리스크</td><td>리스크 등록부 (등급 자동)</td></tr>
+        <tr><td class="k">8. 회의체</td><td>회의체·보고·에스컬레이션</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card red">
+        <h4><span class="gate">◆</span> Gate 1 통과 조건</h4>
+        <ul><li>착수 과제와 Wave 배정 확정</li><li>과제별 Agent 설계서 보안·IT 검토 완료</li><li>KPI(Baseline·목표·측정 방법)와 G2~G4 기준 합의</li><li>현업 참여 시간과 투입 인력 확정</li><li>데이터 접근 승인 완료 또는 완료 일정 확정</li><li>스폰서 수행계획서 승인</li></ul>
+      </div>
+      <div class="card mt12">
+        <h4>자주 하는 실수</h4>
+        <ul><li>과제를 너무 많이 고르기</li><li>설계를 너무 상세하게 — 방향과 경계(권한·Guardrail) 중심, 세부는 Sprint에서</li><li>KPI를 정확도로만 정하기</li><li>보안 검토를 Sprint로 미루기</li></ul>
+      </div>
+      <p class="small mt8">템플릿 : FDE 수행계획서 (착수일 입력 시 일정·Sprint·Gate 날짜 자동 생성)</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅳ. Phase 2 과제 선정 및 설계</span><span>24</span></div>
+</section>
+
+<!-- ========== Ⅴ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅴ</div>
+  <h2>Phase 3 현장 적용 (4개월, Sprint × 8)</h2>
+  <div class="msg">목표는 '동작하는 MVP'가 아니라 '현업이 매일 쓰는 Agent'</div>
+  <ul><li>5.1 Sprint 운영 체계</li><li>5.2 Quick MVP 검증</li><li>5.3 Real Workflow 연결</li><li>5.4 실사용 정착</li><li>5.5 품질관리</li><li>5.6 현업 내재화</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>25</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅴ. Phase 3 · 개요 · 5.1 Sprint 운영 체계</div>
+  <h2>8회 Sprint를 3단계로 나누어, 뒤로 갈수록 기술 구현보다 실사용 정착에 무게를 둔다</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:16%">단계</th><th style="width:10%">Sprint</th><th style="width:24%">목표</th><th style="width:22%">핵심 질문</th><th>Gate</th></tr>
+      <tr><td class="k">Quick MVP</td><td>S1~S2</td><td>실데이터로 핵심 기능 동작</td><td>가치가 있는가?</td><td><span class="gate">◆</span> G2 Value Gate (S2 종료)</td></tr>
+      <tr><td class="k">Real Workflow</td><td>S3~S5</td><td>실제 업무 흐름·시스템에 연결</td><td>실제 업무에서 쓸 수 있는가?</td><td><span class="gate">◆</span> G3 중간 점검 (S4 종료) · Wave 2 과제 S5 착수</td></tr>
+      <tr class="hl"><td class="k">Adoption</td><td>S6~S8</td><td>매일 쓰이는 상태로 정착, 이관 준비</td><td>현업이 계속 쓰는가?</td><td>→ Phase 4 성과 검증</td></tr>
+    </table>
+    <div class="grid g2 mt16">
+      <table>
+        <tr><th>2주 리듬</th><th style="width:22%">시점</th><th style="width:30%">참석</th></tr>
+        <tr><td>Sprint Planning</td><td>1일차</td><td>Pod + Champion</td></tr>
+        <tr><td>Daily Check-in (15분)</td><td>매일</td><td>Pod</td></tr>
+        <tr><td>현업 중간 피드백</td><td>1주차 금</td><td>실무 TF</td></tr>
+        <tr><td><b>Sprint Review (Demo)</b></td><td>마지막 날</td><td>Champion·실무 TF</td></tr>
+        <tr><td>회고 (Retrospective)</td><td>Review 직후</td><td>Pod</td></tr>
+      </table>
+      <div>
+        <div class="card">
+          <h4>운영 규칙</h4>
+          <ul><li>백로그 우선순위는 <b>현업 Champion(Product Owner)</b>이 결정</li><li>범위 밖 요청은 백로그 후순위 또는 차기 Wave로</li><li>'완료'는 <b>현업 앞에서 동작이 확인된 것</b>만</li><li>Demo는 FDE가 아니라 <b>현업이 직접 조작</b></li></ul>
+        </div>
+        <p class="small mt8">산출물 : Sprint 리뷰 보고서(매 Sprint), Sprint 누적 현황(과제별 S1~S8 추이)</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅴ. Phase 3 현장 적용</span><span>26</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅴ. Phase 3 · 5.2 Quick MVP · 5.3 Real Workflow · 5.4 Adoption</div>
+  <h2>Quick MVP는 버리는 시제품이 아니라 키워 가는 첫 버전이다</h2>
+  <div class="msg">처음부터 LIT 플랫폼 위에서 실데이터로 만들고, Go 판정 후에는 같은 Agent를 보강해 실사용 수준으로 발전시킨다</div>
+  <div class="body grid g3">
+    <div class="card">
+      <h4><span class="tag">S1~S2</span> 5.2 Quick MVP</h4>
+      <ul><li>S1 : 샘플 데이터로 핵심 시나리오 1개 동작, 데이터 연계 시험</li><li>S2 : <b>실데이터</b>로 MVP 동작, 1차 평가셋 측정</li><li><span class="gate">◆G2</span> 실데이터 동작·가치 가설·Champion 반응 → 계속 / 조정 / 중단</li></ul>
+    </div>
+    <div class="card">
+      <h4><span class="tag">S3~S5</span> 5.3 Real Workflow</h4>
+      <ul><li>시스템 자동 연계(API·DB), <b>예외 처리</b>(누락·매핑 실패)</li><li>설정 분리, 최소 권한 계정, Guardrail 강화</li><li>파일럿 사용자로 실업무 사용 시작 → 점진 확대</li><li><span class="gate">◆G3</span> 계속 / Pivot / <b>Kill</b> — 안 될 과제를 멈추는 것도 성과</li></ul>
+    </div>
+    <div class="card red">
+      <h4><span class="tag r">S6~S8</span> 5.4 Adoption</h4>
+      <ul><li>기능 추가가 아니라 <b>사용 정착</b></li><li>대상 사용자 전원 확대, 사용 교육·가이드</li><li><b>주간 사용률</b> 매주 확인, 정체 시 사용자 면담</li><li>Champion 동료 지원, 우수 사용 사례 공유</li><li>S8 : 운영 가이드·이관 체크리스트, <b>사후 측정 시작</b></li></ul>
+    </div>
+  </div>
+  <table class="mt16">
+    <tr><th style="width:18%">구분</th><th>Bootcamp 프로토타입 (Phase 0)</th><th style="background:var(--red)">Quick MVP (Phase 3 S1~S2)</th></tr>
+    <tr><td class="k">목적 · 데이터</td><td>AI 체감, 과제 가설 확인 · 샘플·마스킹 데이터</td><td>가치 검증, 실사용 Agent의 출발점 · 실데이터</td></tr>
+    <tr><td class="k">이후</td><td>참고만 하고 다시 만듦</td><td><b>Go 판정 시 그대로 이어서 보강</b> (Pivot 시 바뀐 부분만 재구축)</td></tr>
+  </table>
+  <div class="foot"><span>Ⅴ. Phase 3 현장 적용</span><span>27</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅴ. Phase 3 · 5.5 품질관리 · 5.6 현업 내재화</div>
+  <h2>정확도와 함께 '업무가 얼마나 달라졌는가'를 매 Sprint 측정하고, 현업이 운영할 수 있게 만든다</h2>
+  <div class="body grid g2">
+    <div>
+      <table>
+        <tr><th style="width:26%">5.5 품질관리</th><th>내용</th></tr>
+        <tr><td class="k">평가셋</td><td>S2에 1차 구축, Sprint마다 확대. 정답 기준은 Champion이 확정</td></tr>
+        <tr><td class="k">Sprint별 측정</td><td>정확도, 환각·오류 유형, 처리 시간, <b>회귀 테스트</b></td></tr>
+        <tr><td class="k">가치 지표</td><td>업무시간·사용률을 매 Sprint 측정, Baseline 대비 <b>진척률</b></td></tr>
+        <tr><td class="k">보안 점검</td><td>권한·Guardrail 준수, 로그 확인</td></tr>
+        <tr><td class="k">운영 모니터링</td><td>실행 로그, 오류, LLM 비용</td></tr>
+      </table>
+      <div class="card mt12">
+        <h4>Phase 3 완료 조건 (→ Phase 4)</h4>
+        <ul><li>대상 사용자가 실업무에서 정기적으로 사용</li><li>품질 합격선 도달 (또는 미달 사유 정리)</li><li>운영 가이드·이관 체크리스트 초안</li><li>사후 성과 측정 계획 확정</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="card green">
+        <h4>5.6 현업 내재화</h4>
+        <ul><li><b>Champion 페어워킹</b> — FDE와 함께 프롬프트·워크플로우 수정</li><li><b>운영 교육</b> — 간단한 수정, 오류 대응, 사용자 지원</li><li>목표 수준 : FDE 철수 후 현업·IT가 <b>기본 운영과 개선 요청 관리</b> 가능</li><li>내재화 수준은 Phase 4 운영 이관 준비도로 확인</li></ul>
+      </div>
+      <div class="card mt12">
+        <h4>자주 하는 실수</h4>
+        <ul><li>S6 이후에도 기능 추가에만 집중 — 사용률이 오르지 않는다</li><li>FDE가 Demo를 직접 — 현업은 구경꾼이 된다</li><li>Gate를 형식적으로 통과 — 안 되는 과제가 다른 과제까지 망친다</li><li>피드백을 쌓아 두기만 — "말해도 안 바뀐다"는 인식</li><li>데이터 승인 지연 방치 — 주간 점검 고정 안건으로</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅴ. Phase 3 현장 적용</span><span>28</span></div>
+</section>
+
+<!-- ========== Ⅵ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅵ</div>
+  <h2>Phase 4 성과 검증 및 확산 (2주 + 버퍼 2주)</h2>
+  <div class="msg">6개월 동안 무엇이 달라졌는지 숫자로 증명하고, 확대 여부를 결정하고, 현업에 넘겨준다</div>
+  <ul><li>6.1 성과 측정</li><li>6.2 ROI 산정</li><li>6.3 임원 보고 · Gate 4</li><li>6.4 운영 이관</li><li>6.5 확산 전략</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>29</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅵ. Phase 4 · 6.1 성과 측정 · 6.2 ROI</div>
+  <h2>Baseline과 같은 방법으로 다시 재고, Agent 덕분인 부분만 성과로 인정한다</h2>
+  <div class="body grid g2">
+    <div>
+      <table>
+        <tr><th style="width:20%">시기</th><th>활동</th></tr>
+        <tr><td class="k">S8 (W21~22)</td><td><b>사후 측정 시작</b> — Phase 4 2주 안에 측정까지는 빠듯</td></tr>
+        <tr><td class="k">W23</td><td>분석, 기여분 분리, ROI 산정, 보고서 작성</td></tr>
+        <tr><td class="k">W24</td><td>임원 보고 → <span class="gate">◆</span> Gate 4</td></tr>
+        <tr><td class="k">W25~26</td><td>이관 마무리, 확산 계획 확정, FDE 철수</td></tr>
+      </table>
+      <div class="card mt12">
+        <h4>6.1 성과 측정</h4>
+        <ul><li>5대 지표별 개선율·목표 달성률 → <b>달성 / 근접 / 미달</b></li><li>Phase 2에서 합의한 KPI·목표를 <b>그대로</b> 사용</li><li><b>기여분 분리</b> : 시즌·인원 변동·동시 개선 등 외부 요인 → 전후 비교 / 적용군 vs 비적용군 → <b>AI 기여율</b></li><li>활용·정착 : 사용자 커버리지, S6~S8 사용률 추이, 만족도, 계속 사용 의향</li><li>정성 성과 : 업무 방식 변화, 현업 발언 원문</li></ul>
+      </div>
+    </div>
+    <div class="card red">
+      <h4>6.2 ROI 산정</h4>
+      <table class="mt8" style="background:#fff">
+        <tr><th>구분</th><th>산식</th></tr>
+        <tr><td class="k">시간 절감 편익</td><td>(Baseline 소요 − 적용 후 소요) × 빈도 × 인원 × <b>AI 기여율</b> × 인건비 단가</td></tr>
+        <tr><td class="k">기타 편익</td><td>품질 개선(재작업 감소 등), 기타</td></tr>
+        <tr><td class="k">구축비</td><td>FDE 투입 MM × 단가</td></tr>
+        <tr><td class="k">연 운영비</td><td>LLM 사용료 + 인프라 + 유지보수</td></tr>
+        <tr><td class="k">결과</td><td>연 순편익, <b>1년 ROI</b>, 투자 회수 기간</td></tr>
+      </table>
+      <div class="callout mt12" style="background:#fff">절감 시간은 인력 감축이 아니라 <b>'핵심 업무로 재배치 가능한 시간'</b>으로 보고한다</div>
+      <p class="small mt8">단가 등 가정치는 계열사 재무·인사 기준값을 사용하고, 가정임을 명시</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅵ. Phase 4 성과 검증 및 확산</span><span>30</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅵ. Phase 4 · 6.3 Gate 4 · 6.4 운영 이관 · 6.5 확산 전략</div>
+  <h2>5개 기준으로 확산을 판정하고, 철수 후에도 Agent가 계속 운영되게 넘겨준다</h2>
+  <div class="body grid g3">
+    <div class="card red">
+      <h4><span class="gate">◆</span> 6.3 Gate 4 확산 판정</h4>
+      <ol style="padding-left:18px"><li>KPI 달성+근접 비율</li><li>최종 주간 사용률 ≥ 목표</li><li>1년 ROI ≥ 기준</li><li>운영 이관 준비도</li><li>현업 계속 사용 의향</li></ol>
+      <table class="mt8" style="background:#fff">
+        <tr><td class="k">5개 충족</td><td>확대</td></tr>
+        <tr><td class="k">①·② 충족</td><td>보완 후 확대</td></tr>
+        <tr><td class="k">①·② 미충족</td><td>종료 또는 재설계</td></tr>
+        <tr><td class="k">그 외</td><td>보완 후 재판정</td></tr>
+      </table>
+      <p class="small mt8">최종 판정은 스폰서, 조건·사유 기록. 보고에는 숫자 + 현업 발언·Demo 영상</p>
+    </div>
+    <div class="card">
+      <h4>6.4 운영 이관 준비도 (10개 항목)</h4>
+      <ul><li>운영 담당자(현업·IT) 지정</li><li>운영 가이드·매뉴얼</li><li>장애 대응 절차·연락 체계</li><li>모니터링 (사용량·오류·비용)</li><li>보안 검토 완료</li><li><b>운영 예산(LLM·인프라) 확보</b></li><li>사용자 교육 완료</li><li>소스·프롬프트·워크플로우 이관</li><li>평가셋·품질 기준 이관</li><li>정식 시스템화 계획</li></ul>
+      <p class="small mt8">철수 : FDE 권한 회수, 데이터 파기 확인</p>
+    </div>
+    <div class="card green">
+      <h4>6.5 확산 전략</h4>
+      <table style="background:#fff">
+        <tr><td class="k">계열사 내 확대</td><td>같은 업무의 다른 부서·인원</td></tr>
+        <tr><td class="k">타 계열사 이식</td><td>Phase 1·2 압축, 구축 기간 단축</td></tr>
+        <tr><td class="k">기능 고도화</td><td>미룬 백로그, 신규 요구</td></tr>
+        <tr><td class="k">정식 시스템화</td><td>계열사 IT 운영 체계로 전환</td></tr>
+      </table>
+      <p class="small mt8">재사용 자산은 Agent Catalog 등록, 교훈은 Playbook 반영</p>
+      <div class="callout mt8" style="background:#fff">좋은 결과만이 아니라 <b>미달 지표·중단 과제의 교훈</b>도 보고해야 시범사업 전체의 신뢰가 올라간다</div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅵ. Phase 4 성과 검증 및 확산</span><span>31</span></div>
+</section>
+
+<!-- ========== Ⅶ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅶ</div>
+  <h2>FDE 서비스 거버넌스</h2>
+  <div class="msg">여러 계열사의 FDE 과제를 한눈에 보고, 누가 무엇을 결정하는지 정한다</div>
+  <ul><li>7.1 PMO · 회의체 · 의사결정 권한</li><li>7.2 KPI Dashboard</li><li>7.3 리스크·이슈 관리</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>32</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅶ. 거버넌스 · 7.1 PMO · 회의체 · 의사결정 권한</div>
+  <h2>그룹 · 계열사 · 과제의 3개 층으로 관리하고, 의사결정 권한을 미리 정한다</h2>
+  <div class="body grid g2">
+    <div>
+      <div class="card"><b>그룹 층</b> <span class="small">· LIT 서비스 Owner + FDE PMO — 전체 진척·성과, 자원 배분, 사업화 판단</span></div>
+      <div class="card mt8"><b>계열사 층</b> <span class="small">· 월간 운영위원회 — 계열사 과제 의사결정, Gate 승인, 에스컬레이션</span></div>
+      <div class="card mt8"><b>과제 층</b> <span class="small">· FDE Pod + 현업 Champion — Sprint 운영, 주간 점검</span></div>
+      <table class="mt12">
+        <tr><th>회의체</th><th style="width:20%">주기</th><th>안건</th></tr>
+        <tr><td>Sprint Review</td><td>격주</td><td>시연, 피드백</td></tr>
+        <tr><td>주간 진척 점검</td><td>주 1회</td><td>진척·이슈·현업 협조</td></tr>
+        <tr><td><b>FDE PMO 회의</b></td><td>주 1회</td><td>계열사별 진척, 공통 이슈, 자원 조정</td></tr>
+        <tr><td><b>월간 운영위원회</b></td><td>월 1회</td><td>KPI 진척, 의사결정, 에스컬레이션</td></tr>
+        <tr><td>Gate 리뷰</td><td>G1~G4</td><td>계속 / 조정 / 중단</td></tr>
+        <tr><td>시범사업 경영 보고</td><td>분기</td><td>전체 성과, 사업화 방향</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>의사결정</th><th style="width:28%">결정권자</th><th style="width:24%">협의</th></tr>
+        <tr><td>Sprint 백로그 우선순위</td><td>현업 Champion</td><td>EM</td></tr>
+        <tr><td>범위 내 설계 변경</td><td>EM</td><td>Champion</td></tr>
+        <tr><td><b>범위 변경 (In/Out Scope)</b></td><td>계열사 스폰서</td><td>EM, PMO</td></tr>
+        <tr><td>Gate 판정</td><td>계열사 스폰서</td><td>EM, PMO</td></tr>
+        <tr><td>계열사 간 인력 재배치</td><td>서비스 Owner</td><td>PMO, EM</td></tr>
+        <tr><td>2028 사업화 방향</td><td>LIT 경영진</td><td>서비스 Owner</td></tr>
+      </table>
+      <div class="card red mt12">
+        <h4>PMO 역할 (시범사업 규모에서는 EM 1명 겸임)</h4>
+        <ul><li>전 계열사 진척·성과를 한 화면으로 관리</li><li>표준 준수 점검 (Baseline·KPI·Gate 기록)</li><li>계열사 간 인력 재배치 조정</li><li>공통 리스크 <b>횡전개</b>, 자산·Playbook 관리</li></ul>
+      </div>
+      <p class="small mt8">에스컬레이션 : 실무 → EM·Champion → 계열사 스폰서 → 서비스 Owner. <b>2주 이상 미해결 이슈는 상위로</b></p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅶ. FDE 서비스 거버넌스</span><span>33</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅶ. 거버넌스 · 7.2 KPI Dashboard · 7.3 리스크·이슈 관리</div>
+  <h2>과제 KPI와 서비스 KPI를 함께 보고, 한 계열사의 리스크를 다른 계열사에 미리 공유한다</h2>
+  <div class="body grid g2">
+    <div>
+      <div class="grid g2" style="gap:10px">
+        <div class="card"><h4>① 과제 KPI</h4><p class="small">과제가 잘되고 있는가</p><ul><li>Phase·Sprint 위치, Gate 결과</li><li>품질, <b>주간 사용률</b>, 가치 진척률</li><li>만족도, 미해결 피드백</li><li>고위험 리스크 수</li></ul></div>
+        <div class="card red"><h4>② 서비스 KPI</h4><p class="small">FDE 서비스가 잘되고 있는가</p><ul><li>착수 → 실사용 기간</li><li>Gate 통과율, 중단 비율</li><li>계열사 만족도</li><li>재사용 자산·이식 건수</li><li>투입 MM 대비 순편익</li></ul></div>
+      </div>
+      <div class="callout gray mt12">Pod가 Sprint 리뷰 보고서·누적 현황을 갱신 → PMO가 <b>격주 취합</b>, 신호등(초록/노랑/빨강) 표시 → 운영위원회·경영 보고에 그대로 사용. <b>빨간 신호에는 반드시 조치와 담당</b></div>
+    </div>
+    <div>
+      <p class="small"><b>절차</b> 등록 → 등급 평가(가능성 × 영향도) → 대응·담당 지정 → 주간 점검 → 에스컬레이션 → 해소</p>
+      <table class="mt8">
+        <tr><th style="width:16%">유형</th><th style="width:36%">빈출 리스크</th><th>대응</th></tr>
+        <tr><td class="k">데이터</td><td>접근 승인 지연</td><td>P0에서 요청 시작, 주간 점검 고정 안건</td></tr>
+        <tr><td class="k">조직</td><td>Champion 참여 부족, 현업 우려</td><td>G1에서 참여 시간 합의, 변화관리</td></tr>
+        <tr><td class="k">보안</td><td>LLM 사용 정책 미확정</td><td>그룹 FDE 보안 표준</td></tr>
+        <tr><td class="k">기술</td><td>품질 목표 미달</td><td>평가셋 조기 구축, S4 범위 조정</td></tr>
+        <tr><td class="k">일정</td><td>범위 확대 (Scope Creep)</td><td>Out of Scope 명시, 의사결정 권한</td></tr>
+      </table>
+      <div class="card mt12">
+        <h4>자주 하는 실수</h4>
+        <ul><li>보고를 위한 보고 / Pod마다 다른 측정 방식</li><li>에스컬레이션 망설임 / 서비스 KPI 누락</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅶ. FDE 서비스 거버넌스</span><span>34</span></div>
+</section>
+
+<!-- ========== Ⅷ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅷ</div>
+  <h2>지식 자산화</h2>
+  <div class="msg">한 과제에서 만든 것과 배운 것을 그룹이 다시 쓰는 자산으로 — '그룹 내 재사용'을 실제로 작동시키는 장치</div>
+  <ul><li>8.1 Agent Catalog</li><li>8.2 Prompt Library</li><li>8.3 그룹 사례 Repository</li><li>8.4 Playbook 개선 체계</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>35</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅷ. 지식 자산화 · 8.1~8.4</div>
+  <h2>자산이 쌓일수록 다음 과제는 더 빠르고 싸진다 — 2028 사업화의 핵심 논리</h2>
+  <div class="body grid g2">
+    <div>
+      <div class="grid g2" style="gap:10px">
+        <div class="card red"><h4>8.1 Agent Catalog</h4><p>그룹 Agent·모듈 목록. <b>새 과제는 Catalog 검색부터</b>. 목적, 적용 업무·유형, 성과, 연계·권한, 플랫폼, <b>재사용 수준</b>(그대로 / 설정 변경 / 구조 참고), 담당·버전</p></div>
+        <div class="card"><h4>8.2 Prompt Library</h4><p>현장 검증된 프롬프트·워크플로우 패턴. 업무 유형별(요약·분류·보고서·이상 판단·응대) 분류, 용도·입력·주의·검증 결과 기록, <b>계열사 고유 정보는 변수화</b></p></div>
+        <div class="card"><h4>8.3 그룹 사례 Repository</h4><p>과제별 문제 → 해결 → 성과 → 교훈 (1~2p). 착수 워크숍·Bootcamp 설득 자료, Phase 1 아이디어 창고. <b>중단 사례도 기록</b></p></div>
+        <div class="card"><h4>8.4 Playbook 개선</h4><p>Sprint 회고·Phase 4 교훈 → PMO 취합 → <b>분기별 개정</b>. 목표 : 시범사업 종료 시 '롯데 FDE Playbook v1.x'를 2028 표준으로</p></div>
+      </div>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:16%">단계</th><th>활동</th><th style="width:22%">담당</th></tr>
+        <tr><td class="k">발굴</td><td>재사용할 모듈·프롬프트·교훈 식별 (Sprint 회고, P4)</td><td>FDE Pod</td></tr>
+        <tr><td class="k">정리</td><td>설명 작성, 계열사 고유 정보 제거, 일반화</td><td>AI 엔지니어·컨설턴트</td></tr>
+        <tr><td class="k">검수</td><td>품질·보안 확인, <b>원 계열사 공유 승인</b></td><td>PMO·플랫폼팀</td></tr>
+        <tr><td class="k">등록</td><td>Catalog·Library·Repository 등록 (월 1회)</td><td>PMO</td></tr>
+        <tr><td class="k">재사용</td><td>새 과제 Phase 1~2에서 먼저 검색·활용</td><td>FDE Pod</td></tr>
+        <tr><td class="k">개선</td><td>재사용 중 개선 사항 재반영</td><td>재사용 Pod</td></tr>
+      </table>
+      <div class="card green mt12">
+        <h4>측정 지표</h4>
+        <p>등록 자산 수 · <b>재사용 건수</b> · <b>이식 시 구축 기간 단축률</b>(예 : Sprint 8회 → 4회) · Playbook 개정 반영 수 → Ⅶ 서비스 KPI · Ⅸ 상품화 근거</p>
+      </div>
+      <p class="note">※ 계열사는 별도 법인 — 공유 전 원 계열사 승인, 데이터·기밀·개인정보 혼입 여부 확인 (2.3 보안 체계 연계)</p>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅷ. 지식 자산화</span><span>36</span></div>
+</section>
+
+<!-- ========== Ⅸ ========== -->
+<section class="slide divider">
+  <div class="no">Ⅸ</div>
+  <h2>FDE 서비스 상품화 전략</h2>
+  <div class="msg">2027 시범사업의 결과를 근거로, 2028년부터 반복 제공할 수 있는 정식 서비스로 만든다</div>
+  <ul><li>9.1 Standard Model</li><li>9.2 Pricing</li><li>9.3 조직 모델</li><li>9.4 2028 사업화 방안</li></ul>
+  <div class="foot"><span>롯데 FDE 컨설팅 방법론</span><span>37</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅸ. 상품화 전략 · 9.1 Standard Model · 9.2 Pricing</div>
+  <h2>과제의 성격과 범위로 4개 표준 패키지를 정의하고, Gate 단계별로 과금한다</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:16%">패키지</th><th style="width:38%">내용</th><th style="width:12%">기간</th><th>적합한 경우</th></tr>
+      <tr><td class="k">AX Discovery</td><td>착수 워크숍 + Bootcamp + Phase 1 (현장 진단)</td><td>2~6주</td><td>AI 과제가 정해지지 않은 계열사·부서 → 문제 정의서·과제 후보 제공</td></tr>
+      <tr><td class="k">FDE Standard</td><td>Phase 0~4 전체 (시범사업 모델)</td><td>약 6개월</td><td>신규 Agent 과제</td></tr>
+      <tr class="hl"><td class="k">FDE 이식형</td><td>검증된 Agent를 다른 계열사로 이식, Phase 1·2 압축, Catalog 자산 재사용</td><td>약 2~3개월</td><td>같은 업무가 있는 계열사 — <b>그룹 재사용이 매출·효율로 연결되는 핵심 상품</b></td></tr>
+      <tr><td class="k">운영·고도화</td><td>이관 후 기능 개선, 품질 점검, 사용 확대 지원</td><td>분기·연 단위</td><td>철수 후 지속 개선이 필요한 경우</td></tr>
+    </table>
+    <div class="grid g2 mt16">
+      <table>
+        <tr><th style="width:24%">과금 방식</th><th>장점</th><th>고려 사항</th></tr>
+        <tr><td class="k">투입 기반</td><td>산정이 쉬움</td><td>성과와 무관한 비용</td></tr>
+        <tr><td class="k">패키지 고정가</td><td>계열사 예산 수립 용이</td><td>범위 관리 필수</td></tr>
+        <tr><td class="k">성과 연동(일부)</td><td>"성과로 말한다" 원칙과 일치</td><td>측정 기준 사전 합의</td></tr>
+      </table>
+      <div class="card red">
+        <h4>권장 : 패키지 고정가 + Gate 단계별 청구</h4>
+        <ul><li>Discovery → Gate 1 → Gate 4로 나누어 청구 — Gate 구조와 일치, 계열사 부담 완화</li><li>가격 근거 : 시범사업의 <b>과제당 평균 투입 MM·순편익·ROI</b></li><li>운영비(LLM·인프라)는 별도 안내</li><li>계열사 간 거래의 적정 가격 근거는 재무·법무 확인</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅸ. FDE 서비스 상품화 전략</span><span>38</span></div>
+</section>
+
+<section class="slide">
+  <div class="chap">Ⅸ. 상품화 전략 · 9.3 조직 모델 · 9.4 2028 사업화 방안</div>
+  <h2>시범사업 결과로 사업화를 판단하고, 2027년 4분기에 2028 예산·인력을 확정한다</h2>
+  <div class="body grid" style="grid-template-columns:1fr 1.15fr">
+    <div>
+      <div class="card">
+        <h4>9.3 조직 모델</h4>
+        <ul><li>구성 : FDE PMO·서비스 기획 / FDE Pod 풀 / 공통 지원(LIT 플랫폼·Data·보안)</li><li>규모 = 동시 과제 수 × Pod(3~4명) + 지원·PMO<br><span class="small">예) 동시 6개 과제 → 약 25명 내외</span></li><li>확보 : 시범사업 참여 인력 + 내부 전환 + 외부 채용</li><li>역량 체계 : 도메인 이해 · 기술 구현 · 현장 실행력 (단계별)</li><li>경력 경로 : FDE → EM → 서비스 리더</li></ul>
+      </div>
+      <table class="mt12">
+        <tr><th>판단 항목</th><th>지표 (예)</th></tr>
+        <tr><td class="k">과제 성과</td><td>확대 판정 비율, KPI 달성률</td></tr>
+        <tr><td class="k">경제성</td><td>평균 ROI, 회수 기간, 과제당 MM</td></tr>
+        <tr><td class="k">계열사 수요</td><td>만족도, 확대 의향 계열사 수</td></tr>
+        <tr><td class="k">재사용 효과</td><td>자산 수, 이식 시 기간 단축률</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th style="width:22%">시기</th><th>9.4 로드맵 (예시)</th></tr>
+        <tr><td class="k">2027 H1</td><td>시범사업 수행 (Phase 0~3)</td></tr>
+        <tr><td class="k">2027 Q3</td><td>성과 검증, 시범사업 종합 성과, Playbook v1.x</td></tr>
+        <tr class="hl"><td class="k">2027 Q4</td><td><b>사업화 판단</b>, 2028 예산·인력·표준 모델·가격 확정</td></tr>
+        <tr><td class="k">2028 H1</td><td>정식 서비스 출시, 이식형 우선 확대</td></tr>
+        <tr><td class="k">2028 H2</td><td>대상 계열사 확대, (선택) 대외 사업 검토</td></tr>
+      </table>
+      <table class="mt12">
+        <tr><th style="width:30%">판단 결과</th><th>2028 방향</th></tr>
+        <tr><td class="k">기준 대부분 충족</td><td>정식 서비스 출시, 대상 계열사 확대</td></tr>
+        <tr><td class="k">일부 충족</td><td>성과 좋은 유형·도메인 중심 선별 확대</td></tr>
+        <tr><td class="k">미흡</td><td>모델 재설계, 2028 H1 2차 시범</td></tr>
+      </table>
+      <div class="callout mt12">예산 확정 시점을 놓치지 않도록 <b>Gate 3(중간 점검) 무렵부터</b> 사업화 준비를 시작한다</div>
+    </div>
+  </div>
+  <div class="foot"><span>Ⅸ. FDE 서비스 상품화 전략</span><span>39</span></div>
+</section>
+
+<!-- ========== 부록 ========== -->
+<section class="slide">
+  <div class="chap">부록 · 표준 템플릿</div>
+  <h2>Phase별 표준 템플릿 6종 — 앞 단계의 산출물이 다음 단계의 입력이 되도록 연결</h2>
+  <div class="body">
+    <div class="flow">
+      <div class="st"><b>Shadowing·DILO</b><span>Phase 1 · 3.1~3.4<br>관찰 기록, DILO 자동 집계, Pain Point 종합</span></div>
+      <div class="st"><b>현장 문제 정의서</b><span>Phase 1 · 3.5~3.6<br>JTBD, Baseline, AI 적합성 자동 권고</span></div>
+      <div class="st"><b>우선순위 평가표</b><span>Phase 2 · 4.1<br>Gate + 12개 항목, 매트릭스 자동</span></div>
+      <div class="st"><b>FDE 수행계획서</b><span>Phase 2 · 4.2~4.4<br>간트·RACI·Agent 설계서·KPI·Gate</span></div>
+      <div class="st"><b>Sprint 리뷰 보고서</b><span>Phase 3<br>백로그·품질·가치 진척·피드백·Gate</span></div>
+      <div class="st on"><b>AX 성과 검증 보고서</b><span>Phase 4 · Ⅶ·Ⅸ<br>KPI·기여분·ROI·확산 판정·종합</span></div>
+    </div>
+    <table class="mt20">
+      <tr><th style="width:22%">연결 데이터</th><th>흐름</th></tr>
+      <tr><td class="k">Baseline</td><td>DILO 집계 → 문제 정의서 5번 → 수행계획서 KPI → Sprint 리뷰 진척률 → 성과 검증 Baseline</td></tr>
+      <tr><td class="k">월 총 소요시간</td><td>Pain Point 종합 → 문제 정의서 → 우선순위 평가 V1(시간 절감) 자동 채점</td></tr>
+      <tr><td class="k">Gate 기준</td><td>수행계획서 6.2 → Sprint 리뷰 10번(G2·G3) → 성과 검증 9번(G4)</td></tr>
+      <tr><td class="k">사용률·만족도</td><td>Sprint 리뷰 → Sprint 누적 현황 → 성과 검증 5번 → 시범사업 종합</td></tr>
+    </table>
+    <p class="note">※ 템플릿 파일(Excel)은 별도 제공. 수행계획서의 'Engagement 유형' 항목은 다음 개정 시 삭제 예정</p>
+  </div>
+  <div class="foot"><span>부록</span><span>40</span></div>
+</section>
+
+</div>
+<div class="hint">← → 이동 · Esc 종료</div>
+<script>
+(function(){
+  // gantt
+  var g=document.getElementById('gantt');
+  if(g){
+    var weeks=[-2,-1];for(var i=1;i<=26;i++)weeks.push(i);
+    var html='<div></div>';
+    weeks.forEach(function(w){html+='<div class="h">'+(w<0?'W'+w:(w%2===1||w===26?'W'+w:''))+'</div>';});
+    var rows=[['P0 착수 준비',-2,-1,'#8A919B',''],['P1 현장 문제 발굴',1,4,'#D9822B',''],['P2 과제 선정·설계',5,6,'#C9A227','◆G1'],
+      ['P3 S1~S2 Quick MVP',7,10,'#2E7D4F','◆G2'],['P3 S3~S5 Real Workflow',11,16,'#3C8D5A','◆G3(W14)'],['P3 S6~S8 Adoption',17,22,'#4FA06D',''],
+      ['P4 성과 검증·확산',23,24,'#2F5E9E','◆G4'],['버퍼·이관',25,26,'#9AA3AE','']];
+    rows.forEach(function(r){
+      var s=weeks.indexOf(r[1])+2,e=weeks.indexOf(r[2])+3;
+      html+='<div class="lb">'+r[0]+'</div><div style="grid-column:'+s+' / '+e+'"><div class="bar" style="background:'+r[3]+'">'+r[4]+'</div></div>';
+      var used=e-s;var rest=28-used;
+      // fill remaining cells implicitly via grid auto-placement: add an empty spacer spanning remaining columns
+      var before=s-2, after=29-e+1;
+    });
+    g.innerHTML=html;
+    // place rows explicitly
+    var kids=[].slice.call(g.children);var row=2;
+    for(var k=29;k<kids.length;k+=2){kids[k].style.gridRow=row;kids[k].style.gridColumn='1';kids[k+1].style.gridRow=row;row++;}
+  }
+  var frames=[];
+  [].slice.call(document.querySelectorAll('.slide')).forEach(function(s){
+    var f=document.createElement('div');f.className='frame';s.parentNode.insertBefore(f,s);f.appendChild(s);frames.push(f);
+  });
+  function fit(){
+    var present=document.body.classList.contains('present');
+    frames.forEach(function(f){
+      var s=f.firstChild;
+      var w=present?window.innerWidth:f.clientWidth, h=present?window.innerHeight:Infinity;
+      var sc=Math.min(w/1280,h/720);
+      s.style.transform='scale('+sc+')';
+      f.style.height=(720*sc)+'px';
+      if(present){f.style.width=(1280*sc)+'px';f.style.margin='0 auto';}else{f.style.width='';f.style.margin='';}
+    });
+  }
+  var cur=0;
+  function show(i){cur=Math.max(0,Math.min(frames.length-1,i));frames.forEach(function(f,j){f.classList.toggle('cur',j===cur);});}
+  document.getElementById('btnPresent').onclick=function(){
+    var vis=0;frames.some(function(f,j){var r=f.getBoundingClientRect();if(r.bottom>80){vis=j;return true;}});
+    document.body.classList.add('present');show(vis);fit();
+    if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}
+  };
+  document.getElementById('btnPrint').onclick=function(){window.print();};
+  document.addEventListener('keydown',function(e){
+    if(!document.body.classList.contains('present'))return;
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){show(cur+1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1);e.preventDefault();}
+    else if(e.key==='Escape'){document.body.classList.remove('present');fit();}
+  });
+  document.addEventListener('click',function(e){
+    if(!document.body.classList.contains('present'))return;
+    show(e.clientX>window.innerWidth/2?cur+1:cur-1);
+  });
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&document.body.classList.contains('present')){document.body.classList.remove('present');fit();}});
+  window.addEventListener('resize',fit);
+  window.addEventListener('beforeprint',function(){frames.forEach(function(f){f.firstChild.style.transform='none';f.style.height='720px';});});
+  window.addEventListener('afterprint',fit);
+  fit();
+})();
+</script>
+</body>
+</html>
