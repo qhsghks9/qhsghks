@@ -283,28 +283,35 @@ body.present .hint{display:block}
 
 <section class="slide">
   <div class="chap">Ⅰ. 개요 · 1.3 롯데형 FDE Framework</div>
-  <h2>롯데형 FDE Framework : 4 Phase + Gate 실행 체계 위에 LIT 플랫폼과 그룹 내 재사용을 결합</h2>
+  <h2>롯데 FDE는 '5단계 + 4번의 점검'으로 진행하고, 3가지가 이를 받친다</h2>
+  <div class="msg">목표 : 6개월 안에 <b>'실제로 쓰이는 Agent'</b>로 업무 성과를 만든다</div>
   <div class="body">
-    <div class="callout gray" style="text-align:center;font-size:15px"><b>[목표]</b> 현장에 상주해 6개월 안에 <b style="color:var(--red)">'실제로 쓰이는 Agent'</b>로 업무 성과를 만든다</div>
-    <div class="card red mt12">
-      <h4><span class="num">①</span>4 Phase + Gate 구조 (실행 체계)</h4>
-      <div class="flow mt8">
-        <div class="st"><b>P0 착수 준비</b><span>착수 전 2주</span></div>
-        <div class="st"><b>P1 현장 문제 발굴</b><span>1개월</span></div>
-        <div class="st"><b>P2 과제 선정·설계</b><span>2주 · <span class="gate">◆G1</span></span></div>
-        <div class="st on"><b>P3 현장 적용</b><span>Sprint×8 · <span class="gate">◆G2 ◆G3</span></span></div>
-        <div class="st"><b>P4 성과 검증·확산</b><span>2주 · <span class="gate">◆G4</span></span></div>
-      </div>
-      <p class="small mt8">Gate마다 계속 / 조정 / 중단을 결정해 대규모 선투자 없이 리스크를 관리하고, 결과물은 Demo가 아니라 실사용(Adoption)까지 간다</p>
+    <div style="font-size:14px;font-weight:700;color:var(--red);margin-bottom:8px">① 실행 체계 : 4 Phase + Gate</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 46px 1.5fr 1fr 46px;gap:8px;align-items:center">
+      <div style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-size:12px;color:var(--mute);font-weight:700">P0 · 착수 전 2주</div><div style="font-size:18px;font-weight:900;margin-top:3px">준비하기</div><div style="font-size:12.5px;color:var(--ink2);margin-top:3px">사람·보안·환경 준비</div></div>
+      <div style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-size:12px;color:var(--mute);font-weight:700">P1 · 1개월</div><div style="font-size:18px;font-weight:900;margin-top:3px">문제 찾기</div><div style="font-size:12.5px;color:var(--ink2);margin-top:3px">현장 관찰·측정</div></div>
+      <div style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-size:12px;color:var(--mute);font-weight:700">P2 · 2주</div><div style="font-size:18px;font-weight:900;margin-top:3px">고르고 설계</div><div style="font-size:12.5px;color:var(--ink2);margin-top:3px">과제 선정·목표 합의</div></div>
+      <div style="text-align:center"><div style="width:30px;height:30px;background:var(--red);transform:rotate(45deg);margin:0 auto;border-radius:3px"></div><div style="font-size:12px;font-weight:900;color:var(--red);margin-top:8px">G1</div></div>
+      <div style="background:var(--red);color:#fff;border-radius:10px;padding:12px;text-align:center"><div style="font-size:12px;opacity:.85;font-weight:700">P3 · 4개월 (2주 × 8회)</div><div style="font-size:18px;font-weight:900;margin-top:3px">만들고 고치기</div><div style="font-size:12.5px;margin-top:3px">현장에서 2주마다 구현·시연 <b>◆G2 ◆G3</b></div></div>
+      <div style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-size:12px;color:var(--mute);font-weight:700">P4 · 2주</div><div style="font-size:18px;font-weight:900;margin-top:3px">성과 확인</div><div style="font-size:12.5px;color:var(--ink2);margin-top:3px">성과 측정·확산</div></div>
+      <div style="text-align:center"><div style="width:30px;height:30px;background:var(--red);transform:rotate(45deg);margin:0 auto;border-radius:3px"></div><div style="font-size:12px;font-weight:900;color:var(--red);margin-top:8px">G4</div></div>
     </div>
-    <div class="grid g2 mt12">
-      <div class="card blue">
-        <h4><span class="num">②</span>LIT 플랫폼 연계 (구현 기반)</h4>
-        <ul><li>FDE는 현장 문제 정의·설계, 구현은 <b>Onflow·CodeAgent</b> 위에서 표준 방식으로 신속하게</li><li>그룹 승인 LLM·연계·권한 체계를 미리 갖춰 보안 승인 기간 단축</li><li>현장에서 반복되는 요구를 플랫폼 공통 기능으로 반영(현장 → 플랫폼 피드백)</li><li>그룹 플랫폼 위에서 만들어 FDE 철수 후에도 운영 연속성 확보</li></ul>
+    <div style="margin-top:10px;font-size:14px;color:var(--ink2)"><b style="color:var(--red)">◆ Gate</b> = 다음 단계로 갈지, 멈출지 정하는 점검 — 6개월을 한 번에 약속하지 않고 단계마다 확인한다</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px">
+      <div style="border-radius:10px;background:var(--blue-l);padding:18px 20px">
+        <div style="font-size:13px;font-weight:700;color:var(--blue)">② LIT 플랫폼 연계</div>
+        <div style="font-size:19px;font-weight:900;margin-top:4px">빠르고 안전하게 만든다</div>
+        <p style="font-size:14px;color:var(--ink2);margin-top:8px">Onflow·CodeAgent 위에서 구현하고, 그룹 보안 기준을 그대로 쓴다. FDE가 떠나도 계속 운영된다</p>
       </div>
-      <div class="card green">
-        <h4><span class="num">③</span>그룹 내 재사용 (확산 체계)</h4>
-        <ul><li>Agent Catalog · Prompt Library · 그룹 사례 Repository로 자산화</li><li>도메인(유통·화학·식품·호텔·물류) × 과제 유형별 패턴화</li><li>한 계열사에서 검증된 Agent를 유사 업무 계열사로 <b>이식</b>, Phase 1·2 단축</li><li>관리 지표 : 재사용 자산 수, 이식 건수, 이식 시 구축 기간 단축률</li></ul>
+      <div style="border-radius:10px;background:var(--red-l);padding:18px 20px">
+        <div style="font-size:13px;font-weight:700;color:var(--red)">③ Value 검증 체계</div>
+        <div style="font-size:19px;font-weight:900;margin-top:4px">성과를 숫자로 증명한다</div>
+        <p style="font-size:14px;color:var(--ink2);margin-top:8px">시작 전에 현재 상태를 재고, 끝난 뒤 같은 방법으로 다시 재서 '얼마나 달라졌는지' 보여 준다</p>
+      </div>
+      <div style="border-radius:10px;background:var(--green-l);padding:18px 20px">
+        <div style="font-size:13px;font-weight:700;color:var(--green)">④ 그룹 내 재사용</div>
+        <div style="font-size:19px;font-weight:900;margin-top:4px">한 번 만들면 여러 계열사가 쓴다</div>
+        <p style="font-size:14px;color:var(--ink2);margin-top:8px">검증된 Agent를 같은 업무가 있는 다른 계열사로 옮겨 쓴다. 쓸수록 더 빠르고 싸진다</p>
       </div>
     </div>
   </div>
@@ -313,17 +320,41 @@ body.present .hint{display:block}
 
 <section class="slide">
   <div class="chap">Ⅰ. 개요 · 1.3 롯데형 FDE Framework</div>
-  <h2>6개월(26주) 로드맵과 4개의 Gate</h2>
-  <div class="msg">Phase 1(4주) + Phase 2(2주) + Sprint 2주×8(16주) + Phase 4(2주) + 버퍼(2주), Phase 0는 착수 전 2주</div>
+  <h2>6개월 일정 — 4번의 점검(Gate)에서 '계속할지'를 정한다</h2>
+  <div class="msg">한 번에 6개월을 약속하지 않고, <b>점검마다 계속 / 조정 / 중단</b>을 결정해 위험을 줄인다</div>
   <div class="body">
-    <div class="gantt" id="gantt"></div>
-    <table class="mt20">
-      <tr><th style="width:18%">Gate</th><th style="width:16%">시점</th><th>판단 내용</th><th style="width:16%">판단 주체</th></tr>
-      <tr><td class="k"><span class="gate">◆</span> G1 투입 규모 확정</td><td>W6 (P2 종료)</td><td>대상 과제·투입 규모·KPI·일정 합의, 데이터 접근 승인</td><td>계열사 스폰서</td></tr>
-      <tr><td class="k"><span class="gate">◆</span> G2 Value Gate</td><td>W10 (S2 종료)</td><td>실데이터로 MVP 동작, 핵심 가치 가설 확인</td><td>EM + 현업 Champion</td></tr>
-      <tr><td class="k"><span class="gate">◆</span> G3 중간 점검</td><td>W14 (S4 종료)</td><td>품질 진척·실업무 연결 가능성 → 계속 / Pivot / Kill</td><td>계열사 스폰서</td></tr>
-      <tr><td class="k"><span class="gate">◆</span> G4 확산 판정</td><td>W24 (P4)</td><td>KPI·사용률·ROI·이관 준비도·계속 사용 의향</td><td>계열사 스폰서</td></tr>
-    </table>
+    <div style="display:grid;grid-template-columns:190px repeat(28,1fr);row-gap:7px;align-items:center;font-size:13px">
+      <div></div>
+      <div style="grid-column:2/4;text-align:center;background:#E4E6EA;border-radius:4px;padding:4px 0;font-weight:700;color:var(--ink2)">착수 전</div>
+      <div style="grid-column:4/8;text-align:center;background:var(--soft);border-radius:4px;padding:4px 0;font-weight:700;color:var(--ink2);margin-left:3px">1개월</div>
+      <div style="grid-column:8/12;text-align:center;background:var(--soft);border-radius:4px;padding:4px 0;font-weight:700;color:var(--ink2);margin-left:3px">2개월</div>
+      <div style="grid-column:12/17;text-align:center;background:var(--soft);border-radius:4px;padding:4px 0;font-weight:700;color:var(--ink2);margin-left:3px">3개월</div>
+      <div style="grid-column:17/21;text-align:center;background:var(--soft);border-radius:4px;padding:4px 0;font-weight:700;color:var(--ink2);margin-left:3px">4개월</div>
+      <div style="grid-column:21/25;text-align:center;background:var(--soft);border-radius:4px;padding:4px 0;font-weight:700;color:var(--ink2);margin-left:3px">5개월</div>
+      <div style="grid-column:25/30;text-align:center;background:var(--soft);border-radius:4px;padding:4px 0;font-weight:700;color:var(--ink2);margin-left:3px">6개월</div>
+
+      <div style="font-weight:700">P0 준비하기</div><div style="grid-column:2/4;height:22px;border-radius:11px;background:#9AA0A8"></div>
+      <div style="font-weight:700;grid-column:1">P1 문제 찾기</div><div style="grid-column:4/8;height:22px;border-radius:11px;background:var(--blue)"></div>
+      <div style="font-weight:700;grid-column:1">P2 고르고 설계</div><div style="grid-column:8/10;height:22px;border-radius:11px;background:var(--blue)"></div>
+      <div style="font-weight:700;grid-column:1">P3 만들고 고치기 <span style="font-weight:400;color:var(--mute)">(2주×8)</span></div>
+      <div style="grid-column:10/14;height:22px;border-radius:11px 0 0 11px;background:#E8505F;color:#fff;font-size:11px;font-weight:700;padding-left:8px;line-height:22px">MVP</div>
+      <div style="grid-column:14/20;height:22px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding-left:8px;line-height:22px">실업무 연결</div>
+      <div style="grid-column:20/26;height:22px;border-radius:0 11px 11px 0;background:var(--red-d);color:#fff;font-size:11px;font-weight:700;padding-left:8px;line-height:22px">실사용 정착</div>
+      <div style="font-weight:700;grid-column:1">P4 성과 확인</div><div style="grid-column:26/28;height:22px;border-radius:11px;background:#0E7C7B"></div>
+      <div style="font-weight:700;grid-column:1;color:var(--mute)">버퍼 · 운영 이관</div><div style="grid-column:28/30;height:22px;border-radius:11px;background:#C9CDD3"></div>
+
+      <div style="font-weight:700;grid-column:1;color:var(--red)">◆ 점검 (Gate)</div>
+      <div style="grid-column:9;text-align:center;color:var(--red);font-weight:900;font-size:13px">◆G1</div>
+      <div style="grid-column:13;text-align:center;color:var(--red);font-weight:900;font-size:13px">◆G2</div>
+      <div style="grid-column:17;text-align:center;color:var(--red);font-weight:900;font-size:13px">◆G3</div>
+      <div style="grid-column:27;text-align:center;color:var(--red);font-weight:900;font-size:13px">◆G4</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px">
+      <div style="background:var(--soft);border-radius:10px;padding:14px 16px"><div style="font-size:13px;font-weight:900;color:var(--red)">◆ G1 · 6주차</div><div style="font-size:16.5px;font-weight:900;margin-top:4px;line-height:1.4">"무엇을, 몇 명이,<br>어떤 목표로 할까?"</div><div style="font-size:12.5px;color:var(--mute);margin-top:6px">과제·인력·목표 확정 · 스폰서 승인</div></div>
+      <div style="background:var(--soft);border-radius:10px;padding:14px 16px"><div style="font-size:13px;font-weight:900;color:var(--red)">◆ G2 · 10주차</div><div style="font-size:16.5px;font-weight:900;margin-top:4px;line-height:1.4">"실제 데이터로 되나?<br>가치가 보이나?"</div><div style="font-size:12.5px;color:var(--mute);margin-top:6px">MVP 확인 · EM + 현업 Champion</div></div>
+      <div style="background:var(--soft);border-radius:10px;padding:14px 16px"><div style="font-size:13px;font-weight:900;color:var(--red)">◆ G3 · 14주차</div><div style="font-size:16.5px;font-weight:900;margin-top:4px;line-height:1.4">"계속할까, 방향을<br>바꿀까, 멈출까?"</div><div style="font-size:12.5px;color:var(--mute);margin-top:6px">중간 점검 · 스폰서 결정</div></div>
+      <div style="background:var(--red-l);border-radius:10px;padding:14px 16px"><div style="font-size:13px;font-weight:900;color:var(--red)">◆ G4 · 24주차</div><div style="font-size:16.5px;font-weight:900;margin-top:4px;line-height:1.4">"성과가 났나?<br>더 확대할까?"</div><div style="font-size:12.5px;color:var(--mute);margin-top:6px">성과·사용률·ROI 확인 · 스폰서 결정</div></div>
+    </div>
   </div>
   <div class="foot"><span>Ⅰ. FDE 컨설팅 서비스 개요</span><span>8</span></div>
 </section>
